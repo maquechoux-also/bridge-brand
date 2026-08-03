@@ -143,11 +143,12 @@ Ordered. Items 1–2 are done; the rest need decisions.
 - [x] Repoint the manual and wireframes at `tokens/` — fixes grain in 27 places
 - [x] Swap the two exact-match mark gradients in the manual to `var(--bug-fill-ember)` (x3)
       and `var(--bug-fill-field)` (x1)
-- [ ] **Promote revision 2.** See item 6 — three generations of gradient field exist and the
-      manual carries the oldest. Promote the rev-2 set from `gradient-fields.html`.
-- [ ] Resolve the grain values conflict (item 6)
-- [ ] Purge retired `--bloom-cool` `#7896DC` (7 occurrences, all as `rgba(120,150,220,…)`),
-      most urgently the 5 in `gradient-fields.html`
+- [x] **Promoted revision 2.** `tokens/fields.css` rewritten: 5 core fields, 6 secondaries,
+      the deepened register, parametric bloom shape, plus `--field-cover`. 13 field tokens.
+- [x] Grain resolved at `.34` / `.163` light / `200px`, with `--grain-scale-card:140px` added
+- [x] Retired `--bloom-cool` `#7896DC` purged — 6 of 7 gone. The one survivor is the rev-1
+      swatch in `gradient-fields.html`, which is the "before" in the revision comparison and
+      must stay.
 - [ ] Set the manual's page background to a paper token, not `#E4DACE`
 - [ ] Decide the wireframe greyscale question (item 4)
 - [ ] Replace `#fff` in `Button.jsx` and `Switch.jsx`
@@ -205,3 +206,45 @@ makes generation B's `.18` the floor of the range, not the intended value. Gener
 All seven occurrences sit inside generation A fields. Promoting generation C removes them
 without a separate purge — the rev-2 fields use `rgba(126,156,226)` and `rgba(72,112,190)`
 in that role instead. If generation B is kept instead, the purge still has to happen by hand.
+
+
+---
+
+## 7. Revision 2 promotion — what changed
+
+`tokens/fields.css` rewritten from `brand-manual/gradient-fields.html`.
+
+**13 field tokens now exist:** `dawn` `meridian` `ember-dusk` `deep` `first-light` ·
+`verdigris` `harbour` `iris` `brass` `clay-rose` `slate-mist` · `verdigris-deep` ·
+`cover`.
+
+**New in the token layer:**
+
+- **Parametric bloom shape.** `--br-w:1.03` / `--br-h:0.95` scale every bloom ellipse.
+  Defaults are roundness .5, spread 1 — the values the v002 document's own component computes.
+  Lower `--br-w` for wide and flat; raise both together to spread. Previously these existed
+  only as JS props at render time and never reached a token.
+- **The deepened register.** `--field-verdigris-deep` implements the "deepen the whole field
+  two steps rather than darkening a corner" rule that `DESIGN.md` had only in prose. The other
+  five secondaries are not yet specified — derive them the same way (drop lightness ~30 points
+  across every stop) rather than inventing new hues.
+- **Grain.** `.34` dark, `.163` light, `200px` hero, and a new `--grain-scale-card:140px` for
+  the card-size tile the v002 doc specifies but no token carried.
+
+**Replacements made:** 20 exact rev-2 strings → tokens · 5 rev-1 `var(--f1…--f5, …)` fields
+→ their rev-2 equivalents · 4 mark gradients → `--bug-fill-*` · 1 wireframe header → `dawn`.
+
+**Remaining inline gradients are all legitimate:** 6 arch-edge `mask-image` declarations in
+the manual (die-cut geometry, not fields), the greybox crosshatch in the wireframes, and the
+rev-1 comparison swatch.
+
+### One thing to eyeball
+
+`--field-cover` was promoted **as-is**, base ramp included. That ramp
+(`116deg #0D1B31 → #3B5D8D`) predates revision 2 — it does not match the rev-2 dawn base
+(`146deg #0D1832 → #35569F`). I did not restyle your cover without asking. It is flagged in
+the token comment; rebuild it on the rev-2 dawn base next time the cover is touched.
+
+Everything else visibly changed. The manual's five core fields now render with hue-shifted
+four-stop blooms, a second cross-axis bloom, different base ramps, and grain at nearly twice
+the previous strength. Open `brand-manual/index.html` before you push.
