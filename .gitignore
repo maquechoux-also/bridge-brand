@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+node_modules/
+*.log
+
+# Source art and masters do not belong in git. Link them from _source/README.md.
+*.ai
+*.psd
+*.aep
+*.indd
+*.mov
+*.mp4
+*.tif
+*.tiff

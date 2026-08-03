@@ -1,0 +1,15 @@
+:root{
+--space-0:0;--space-1:2px;--space-2:4px;--space-3:8px;--space-4:12px;--space-5:16px;--space-6:20px;--space-7:24px;--space-8:32px;--space-9:40px;--space-10:48px;--space-11:64px;--space-12:80px;--space-13:112px;--space-14:160px;
+
+--radius-xs:3px;--radius-sm:5px;--radius-md:8px;--radius-lg:12px;--radius-xl:18px;--radius-pill:999px;
+
+--control-h-sm:30px;--control-h-md:38px;--control-h-lg:46px;
+--field-pad-x:12px;
+
+--measure-narrow:44ch;/* @kind other */
+--measure:66ch;/* @kind other */
+--measure-wide:78ch;/* @kind other */
+--container-max:1200px;--container-text:720px;
+--gutter:24px;--section-y:96px;
+--hairline:1px;/* @kind spacing */
+}

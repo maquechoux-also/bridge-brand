@@ -1,0 +1,323 @@
+<!-- @dsCard group="Employer portal" viewport="1280x760" name="Bridge employer portal" subtitle="Overview, census, substantiation, documents and reports" -->
+<!-- @startingPoint section="Portal" subtitle="Bridge employer portal — sidebar app shell" viewport="1280x760" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bridge — Employer portal</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{background:var(--surface-page)}</style></head>
+<body><div id="root"></div>
+<script type="text/babel">
+const { Wordmark, Icon, Badge, IconButton, Button } = window.BridgeBenefitsDesignSystem_924a09;
+
+const NAV = [["overview","Overview","layout-dashboard"],["census","Census","users"],["substantiation","Substantiation","shield-check"],["documents","Documents","file-text"],["reports","Reports","chart-line"]];
+
+function Sidebar({ route, go }) {
+  return (
+    <aside style={{ width: 236, flex: "0 0 236px", background: "var(--ink-950)", minHeight: "100vh", padding: "20px 14px", display: "flex", flexDirection: "column", gap: 26 }}>
+      <div style={{ padding: "4px 8px" }}><Wordmark size="sm" tone="inverse" /></div>
+      <nav style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+        {NAV.map(([k, label, ic]) => {
+          const on = route === k;
+          return (
+            <button key={k} onClick={() => go(k)} style={{ display: "flex", alignItems: "center", gap: 10, width: "100%", textAlign: "left", padding: "8px 10px", borderRadius: "var(--radius-sm)", border: 0, cursor: "pointer", fontFamily: "var(--font-sans)", fontSize: 13.5, background: on ? "rgba(249,238,221,.09)" : "transparent", color: on ? "var(--paper-100)" : "var(--ink-300)", transition: "var(--motion-hover)" }}>
+              <Icon name={ic} size={16} />{label}
+            </button>
+          );
+        })}
+      </nav>
+      <div style={{ marginTop: "auto", display: "flex", flexDirection: "column", gap: 12 }}>
+        <div style={{ border: "1px solid var(--border-inverse)", borderRadius: "var(--radius-md)", padding: 14 }}>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(147,160,181,.7)" }}>Audit readiness</div>
+          <div style={{ color: "var(--paper-100)", fontSize: 14, marginTop: 8, lineHeight: 1.45 }}>File complete through Dec 2025</div>
+          <div style={{ marginTop: 10 }}><Badge tone="verified" icon="shield-check">Ready</Badge></div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "6px 8px" }}>
+          <div style={{ width: 28, height: 28, borderRadius: "50%", background: "var(--royal-800)", color: "var(--paper-100)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11.5, fontFamily: "var(--font-mono)" }}>DK</div>
+          <div style={{ minWidth: 0 }}>
+            <div style={{ color: "var(--paper-100)", fontSize: 13 }}>Dana Keel</div>
+            <div style={{ color: "rgba(147,160,181,.7)", fontSize: 11.5 }}>Fairhaven Fabrication</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+function TopBar({ title, breadcrumbTail, actions }) {
+  const { Breadcrumb } = window.BridgeBenefitsDesignSystem_924a09;
+  return (
+    <div style={{ borderBottom: "1px solid var(--border-hairline)", background: "var(--paper-000)", padding: "18px 32px", display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 24 }}>
+      <div>
+        <Breadcrumb items={[{ label: "Fairhaven Fabrication", href: "#" }, { label: breadcrumbTail || title }]} />
+        <h1 style={{ fontSize: 26, letterSpacing: "-.018em", marginTop: 8 }}>{title}</h1>
+      </div>
+      <div style={{ display: "flex", gap: 8, alignItems: "center" }}>{actions}</div>
+    </div>
+  );
+}
+
+function Page({ children }) {
+  return <div style={{ padding: "28px 32px 56px", display: "flex", flexDirection: "column", gap: 22 }}>{children}</div>;
+}
+
+Object.assign(window, { Sidebar, TopBar, Page });
+</script>
+<script type="text/babel">
+const { Card, Stat, Badge, Button, DataTable, Callout, Tabs, Icon } = window.BridgeBenefitsDesignSystem_924a09;
+
+function OverviewScreen({ go }) {
+  const [period, setPeriod] = React.useState("m");
+  return (
+    <div>
+      <TopBar title="Overview" actions={<><Button variant="secondary" size="sm" icon="download">Export the file</Button><Button size="sm" iconRight="arrow-right" onClick={() => go("substantiation")}>Review 2 exceptions</Button></>} />
+      <Page>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 16 }}>
+          {[["118", "Participating employees", "of 142 on payroll"], ["$81,243", "Employer FICA reduction, YTD", "Plan year 2026"], ["100%", "Participant months substantiated", "Through Dec 2025"], ["2", "Records needing attention", "Both missing a DOB"]].map(([v, l, fn]) => (
+            <Card key={l} padding="md"><Stat value={v} label={l} footnote={fn} /></Card>
+          ))}
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr", gap: 20, alignItems: "start" }}>
+          <Card padding="none">
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "16px 18px", borderBottom: "1px solid var(--border-hairline)" }}>
+              <div style={{ fontSize: 15, fontWeight: 500, color: "var(--text-primary)" }}>Wage-base effect</div>
+              <Tabs variant="segmented" value={period} onChange={setPeriod} items={[{ value: "m", label: "Monthly" }, { value: "a", label: "Annual" }]} />
+            </div>
+            <div style={{ padding: "22px 18px 18px" }}>
+              <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 150 }}>
+                {[52, 58, 61, 63, 66, 69, 71, 70, 73, 75, 78, 80].map((h, i) => (
+                  <div key={i} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
+                    <div style={{ width: "100%", height: h + "%", background: i > 9 ? "var(--ink-300)" : "var(--royal-800)", borderRadius: "2px 2px 0 0" }} />
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, color: "var(--text-muted)" }}>{["J","F","M","A","M","J","J","A","S","O","N","D"][i]}</span>
+                  </div>
+                ))}
+              </div>
+              <div style={{ marginTop: 14, fontFamily: "var(--font-mono)", fontSize: 10.5, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--text-muted)" }}>Light bars are projected · method note MN-04</div>
+            </div>
+          </Card>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <Card eyebrow="This month" title="Nothing needs your signature" padding="md">
+              <p style={{ fontSize: 13.5, margin: 0 }}>Two census records are missing a date of birth. Everything else is filed, logged, and available to your accountant.</p>
+            </Card>
+            <Callout tone="evidence" title="Your CPA has access" citation="Shared with m.ruiz@havercpa.com">They can pull the substantiation log and both rulings without asking you. Revoke access any time from Documents.</Callout>
+          </div>
+        </div>
+        <Card padding="none">
+          <DataTable caption="Recent activity" columns={[{ key: "d", label: "Date" }, { key: "e", label: "Event" }, { key: "w", label: "By" }, { key: "s", label: "State", align: "right" }]} rows={[
+            { d: "12 Jan", e: "December substantiation log closed", w: "Bridge", s: <Badge tone="verified">Filed</Badge> },
+            { d: "09 Jan", e: "Census updated — 3 new hires added", w: "Dana Keel", s: <Badge tone="info">Applied</Badge> },
+            { d: "04 Jan", e: "Plan document v2026.1 adopted", w: "Withrow & Cole LLP", s: <Badge tone="verified">Signed</Badge> },
+            { d: "02 Jan", e: "Two records missing date of birth", w: "Bridge", s: <Badge tone="pending">Open</Badge> }
+          ]} />
+        </Card>
+      </Page>
+    </div>
+  );
+}
+Object.assign(window, { OverviewScreen });
+</script>
+<script type="text/babel">
+const { Card, Input, Select, Tag, Badge, Button, DataTable, Checkbox, Toast, Callout } = window.BridgeBenefitsDesignSystem_924a09;
+
+const PEOPLE = [
+  ["Alvarez, R.", "Fabrication", "$62,400", "Enrolled", "verified"],
+  ["Boone, T.", "Fabrication", "$58,100", "Enrolled", "verified"],
+  ["Chen, W.", "Engineering", "$94,800", "Enrolled", "verified"],
+  ["Duarte, M.", "Shipping", "$47,300", "Missing DOB", "pending"],
+  ["Ferris, K.", "Engineering", "$88,200", "Enrolled", "verified"],
+  ["Grady, S.", "Fabrication", "$61,700", "Declined", "neutral"],
+  ["Hale, J.", "Shipping", "$44,900", "Missing DOB", "pending"],
+  ["Imani, O.", "Quality", "$71,500", "Enrolled", "verified"]
+];
+
+function CensusScreen({ go }) {
+  const [q, setQ] = React.useState("");
+  const [dept, setDept] = React.useState("All departments");
+  const [toast, setToast] = React.useState(false);
+  const rows = PEOPLE.filter(p => p[0].toLowerCase().includes(q.toLowerCase()) && (dept === "All departments" || p[1] === dept));
+  return (
+    <div>
+      <TopBar title="Census" actions={<><Button variant="secondary" size="sm" icon="download">Download CSV</Button><Button size="sm" icon="upload" onClick={() => setToast(true)}>Upload census</Button></>} />
+      <Page>
+        <Callout tone="caution" title="Two records are missing a date of birth">Bridge cannot substantiate a participant month without one. Neither employee's enrolment is affected until 1 February.</Callout>
+        <Card padding="none">
+          <div style={{ display: "flex", gap: 12, alignItems: "center", padding: "14px 16px", borderBottom: "1px solid var(--border-hairline)" }}>
+            <Input size="sm" icon="search" placeholder="Search employees" value={q} onChange={e => setQ(e.target.value)} style={{ width: 240 }} />
+            <Select size="sm" value={dept} onChange={e => setDept(e.target.value)} options={["All departments", "Fabrication", "Engineering", "Shipping", "Quality"]} style={{ width: 190 }} />
+            <div style={{ display: "flex", gap: 7, marginLeft: "auto" }}>
+              <Tag selected>Plan year 2026</Tag><Tag onRemove={() => {}}>Full-time</Tag>
+            </div>
+          </div>
+          <DataTable columns={[{ key: "sel", label: "" }, { key: "n", label: "Employee" }, { key: "d", label: "Department" }, { key: "w", label: "Annual wage", align: "right", numeric: true }, { key: "s", label: "Status", align: "right" }]}
+            rows={rows.map(([n, d, w, s, tone]) => ({ sel: <Checkbox />, n, d, w, s: <Badge tone={tone}>{s}</Badge> }))} />
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "12px 16px", borderTop: "1px solid var(--border-hairline)", fontSize: 12.5, color: "var(--text-muted)" }}>
+            <span style={{ fontFamily: "var(--font-mono)" }}>Showing {rows.length} of 142 · abbreviated for this kit</span>
+            <span style={{ display: "flex", gap: 8 }}><Button size="sm" variant="ghost">Previous</Button><Button size="sm" variant="secondary">Next</Button></span>
+          </div>
+        </Card>
+      </Page>
+      {toast && <div style={{ position: "fixed", right: 24, bottom: 24, zIndex: 50 }}><Toast tone="success" title="Census uploaded" onClose={() => setToast(false)}>142 employees matched, 2 need a date of birth.</Toast></div>}
+    </div>
+  );
+}
+Object.assign(window, { CensusScreen });
+</script>
+<script type="text/babel">
+const { Card, Badge, Button, DataTable, Callout, Tabs, Stat, Dialog, Switch, Icon } = window.BridgeBenefitsDesignSystem_924a09;
+
+function SubstantiationScreen({ go }) {
+  const [tab, setTab] = React.useState("log");
+  const [open, setOpen] = React.useState(false);
+  return (
+    <div>
+      <TopBar title="Substantiation" actions={<><Button variant="secondary" size="sm" icon="external-link">Share with CPA</Button><Button size="sm" icon="file-text" onClick={() => setOpen(true)}>Produce audit file</Button></>} />
+      <Page>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
+          <Card padding="md"><Stat value="1,416" label="Participant months logged in plan year 2025" footnote="118 employees × 12" /></Card>
+          <Card padding="md"><Stat value="100%" label="Months with evidence attached" footnote="Method note MN-04" /></Card>
+          <Card padding="md"><Stat value="2 days" label="Contractual turnaround for a complete audit file" footnote="Service standard SS-01" /></Card>
+        </div>
+        <Tabs value={tab} onChange={setTab} items={[{ value: "log", label: "Monthly log" }, { value: "method", label: "Method" }, { value: "settings", label: "Settings" }]} />
+        {tab === "log" && (
+          <Card padding="none">
+            <DataTable caption="Plan year 2025 — monthly close" columns={[{ key: "m", label: "Month" }, { key: "p", label: "Participants", align: "right", numeric: true }, { key: "e", label: "Evidence records", align: "right", numeric: true }, { key: "c", label: "Closed", align: "right" }, { key: "s", label: "State", align: "right" }]}
+              rows={[["December", "118", "118", "12 Jan 2026"], ["November", "117", "117", "09 Dec 2025"], ["October", "117", "117", "08 Nov 2025"], ["September", "115", "115", "07 Oct 2025"], ["August", "115", "115", "09 Sep 2025"]].map(([m, p, e, c]) => ({ m, p, e, c, s: <Badge tone="verified" icon="shield-check">Closed</Badge> }))} />
+          </Card>
+        )}
+        {tab === "method" && (
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, alignItems: "start" }}>
+            <Card eyebrow="Method note MN-04" title="What we record, per participant, per month">
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 14, lineHeight: 1.7, color: "var(--text-body)" }}>
+                <li>Enrolment record and effective date</li>
+                <li>Evidence of engagement with the preventive-care programme</li>
+                <li>Payroll deduction line, tied to the register</li>
+                <li>Any exception raised, and how it was resolved</li>
+              </ul>
+              <p style={{ fontSize: 13, color: "var(--text-muted)", marginTop: 14, marginBottom: 0 }}>Records retained seven years. Employees can see their own record; you can see all of them.</p>
+            </Card>
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <Callout tone="evidence" title="The rulings this method answers to" citation="Rev. Rul. 2002-3 · CCA 201703013">Both are in your Documents tab, in full, with our plain-language summary alongside the primary text.</Callout>
+              <Callout tone="legal" citation="Reviewed 04 Jan 2026 · Withrow &amp; Cole LLP">Outside counsel reviews the method annually and their memo is filed with it, including the two positions they asked us to disclose.</Callout>
+            </div>
+          </div>
+        )}
+        {tab === "settings" && (
+          <Card padding="lg">
+            <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 520 }}>
+              <Switch defaultChecked label="Monthly substantiation report" description="Emailed to you and your CPA on the 1st." />
+              <Switch defaultChecked label="Exception alerts" description="Notify me the day a record cannot be substantiated." />
+              <Switch label="Quarterly outcomes summary" description="Participation and wage-base effect, quarter over quarter." />
+            </div>
+          </Card>
+        )}
+      </Page>
+      <Dialog open={open} eyebrow="Audit file" title="Produce the complete file for plan year 2025?" onClose={() => setOpen(false)}
+        footer={<><Button variant="ghost" size="sm" onClick={() => setOpen(false)}>Cancel</Button><Button size="sm" onClick={() => setOpen(false)}>Produce the file</Button></>}>
+        Indexed PDF: plan document, adoption agreement, monthly logs, evidence records, payroll reconciliation, and counsel's review memo. Ready within two business days.
+      </Dialog>
+    </div>
+  );
+}
+Object.assign(window, { SubstantiationScreen });
+</script>
+<script type="text/babel">
+const { Card, Badge, Tag, Button, Icon, Breadcrumb, Callout, IconButton, Input } = window.BridgeBenefitsDesignSystem_924a09;
+
+const DOCS = [
+  ["Plan document v2026.1", "Adopted 04 Jan 2026", "verified", "Signed", "file-text"],
+  ["Adoption agreement", "Signed 04 Jan 2026", "verified", "Signed", "file-text"],
+  ["Method note MN-04 — Substantiation", "Rev 2026-01", "info", "Current", "shield-check"],
+  ["Rev. Rul. 2002-3", "IRS primary source", "neutral", "Reference", "scale"],
+  ["CCA 201703013", "IRS primary source", "neutral", "Reference", "scale"],
+  ["Independent review memo", "Withrow & Cole LLP, Jan 2026", "verified", "Filed", "landmark"],
+  ["Disclosure: two flagged positions", "Acknowledged by employer", "pending", "Acknowledged", "alert-triangle"]
+];
+
+function DocumentsScreen({ go }) {
+  return (
+    <div>
+      <TopBar title="Documents" actions={<><Button variant="secondary" size="sm" icon="external-link">Manage CPA access</Button><Button size="sm" icon="download">Download all</Button></>} />
+      <Page>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 300px", gap: 20, alignItems: "start" }}>
+          <Card padding="none">
+            <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--border-hairline)", display: "flex", gap: 12, alignItems: "center" }}>
+              <Input size="sm" icon="search" placeholder="Search documents" style={{ width: 240 }} />
+              <div style={{ display: "flex", gap: 7, marginLeft: "auto" }}><Tag selected>All</Tag><Tag>Plan</Tag><Tag>Evidence</Tag><Tag>Correspondence</Tag></div>
+            </div>
+            <div>
+              {DOCS.map(([t, m, tone, state, ic], i) => (
+                <div key={t} style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 16px", borderBottom: i === DOCS.length - 1 ? "none" : "1px solid var(--border-hairline)" }}>
+                  <span style={{ color: "var(--royal-500)" }}><Icon name={ic} size={18} /></span>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div style={{ fontSize: 14.5, color: "var(--text-primary)" }}>{t}</div>
+                    <div style={{ fontSize: 12.5, color: "var(--text-muted)", marginTop: 2 }}>{m}</div>
+                  </div>
+                  <Badge tone={tone}>{state}</Badge>
+                  <IconButton name="download" label="Download" size="sm" />
+                </div>
+              ))}
+            </div>
+          </Card>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <Card tone="accent" eyebrow="Shared access" title="Haver CPA">
+              <p style={{ fontSize: 13.5, margin: "0 0 12px" }}>m.ruiz@havercpa.com has read access to every document here and to the substantiation log.</p>
+              <Button size="sm" variant="secondary">Revoke access</Button>
+            </Card>
+            <Callout tone="legal" citation="Versioning">Superseded versions stay available. Nothing is deleted, and every replacement records who made it and when.</Callout>
+          </div>
+        </div>
+      </Page>
+    </div>
+  );
+}
+Object.assign(window, { DocumentsScreen });
+</script>
+<script type="text/babel">
+const { Card, DataTable, Stat, Button, Badge, Tabs, Callout, Select } = window.BridgeBenefitsDesignSystem_924a09;
+
+function ReportsScreen({ go }) {
+  const [year, setYear] = React.useState("2025");
+  return (
+    <div>
+      <TopBar title="Reports" actions={<><Select size="sm" value={year} onChange={e => setYear(e.target.value)} options={["2025", "2024", "2023"]} style={{ width: 120 }} /><Button size="sm" variant="secondary" icon="download">Export</Button></>} />
+      <Page>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20, alignItems: "start" }}>
+          <Card padding="none">
+            <DataTable caption={"Employer position — plan year " + year} columns={[{ key: "l", label: "Line item" }, { key: "v", label: "Annual", align: "right", numeric: true }]} rows={[
+              { l: "Participating employees", v: "118" },
+              { l: "Wage base reduction", v: "$1,062,000" },
+              { l: "Employer FICA reduction", v: "$81,243" },
+              { l: "Bridge administration fee", v: "($22,656)" },
+              { l: "Net employer position", v: "$58,587" }
+            ]} />
+          </Card>
+          <Card padding="none">
+            <DataTable caption="By department" columns={[{ key: "d", label: "Department" }, { key: "p", label: "Enrolled", align: "right", numeric: true }, { key: "r", label: "Rate", align: "right", numeric: true }, { key: "v", label: "FICA reduction", align: "right", numeric: true }]} rows={[
+              { d: "Fabrication", p: "64", r: "88%", v: "$44,120" },
+              { d: "Engineering", p: "28", r: "93%", v: "$21,880" },
+              { d: "Shipping", p: "17", r: "71%", v: "$9,613" },
+              { d: "Quality", p: "9", r: "82%", v: "$5,630" }
+            ]} />
+          </Card>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
+          <Card padding="md"><Stat value="83%" label="Participation across the whole payroll" footnote="Book median is 83%" /></Card>
+          <Card padding="md"><Stat value="$496" label="Net employer position per participating employee" footnote="After administration fee" /></Card>
+          <Card padding="md"><Stat value="$1,062,000" label="Wage base reduction, plan year" footnote="Tied to payroll register" /></Card>
+        </div>
+        <Callout tone="legal" citation="Reconciliation">Every figure on this page reconciles to a payroll register line. Your accountant can request the reconciliation workbook from Documents.</Callout>
+      </Page>
+    </div>
+  );
+}
+Object.assign(window, { ReportsScreen });
+</script>
+<script type="text/babel">
+function Portal(){
+  const [route,setRoute]=React.useState("overview");
+  const S={overview:OverviewScreen,census:CensusScreen,substantiation:SubstantiationScreen,documents:DocumentsScreen,reports:ReportsScreen}[route];
+  return(<div style={{display:"flex",minHeight:"100vh"}}><Sidebar route={route} go={setRoute}/><main style={{flex:1,minWidth:0}}><S go={setRoute}/></main></div>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Portal/>);
+</script></body></html>

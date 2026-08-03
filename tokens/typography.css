@@ -1,0 +1,43 @@
+:root{
+--font-serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+--font-sans:"Geist","Geist Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--font-mono:"Geist Mono",ui-monospace,"SFMono-Regular","IBM Plex Mono",monospace;
+
+--fw-light:300;/* @kind font */
+--fw-regular:400;/* @kind font */
+--fw-medium:500;/* @kind font */
+--fw-semibold:600;/* @kind font */
+--fw-bold:700;/* @kind font */
+
+/* Display + h1/h2 are SERIF at weight 500 with positive tracking — a high-contrast serif
+   wants air, not tightening. h3 and below are Geist. */
+--size-display-1:76px;--lh-display-1:1.04;/* @kind font */
+--ls-display-1:-.005em;/* @kind font */
+--size-display-2:56px;--lh-display-2:1.06;/* @kind font */
+--ls-display-2:0em;/* @kind font */
+--size-display-3:42px;--lh-display-3:1.12;/* @kind font */
+--ls-display-3:.002em;/* @kind font */
+/* Headings */
+--size-h1:34px;--lh-h1:1.18;/* @kind font */
+--ls-h1:.004em;/* @kind font */
+--size-h2:27px;--lh-h2:1.22;/* @kind font */
+--ls-h2:.004em;/* @kind font */
+--size-h3:19px;--lh-h3:1.3;/* @kind font */
+--ls-h3:-.01em;/* @kind font */
+--size-h4:16px;--lh-h4:1.35;/* @kind font */
+--ls-h4:-.006em;/* @kind font */
+/* Wordmark lockup — BRIDGE serif +.16em, BENEFITS sans +.34em */
+--ls-wordmark:.16em;/* @kind font */
+--ls-descriptor:.34em;/* @kind font */
+/* Body */
+--size-body-lg:18px;--lh-body-lg:1.6;/* @kind font */
+--size-body:15px;--lh-body:1.62;/* @kind font */
+--size-body-sm:13.5px;--lh-body-sm:1.55;/* @kind font */
+--size-caption:12px;--lh-caption:1.45;/* @kind font */
+/* Eyebrow / label — mono, uppercase, wide. The brand's tell. */
+--size-eyebrow:11px;--ls-eyebrow:.14em;/* @kind font */
+--size-label:12.5px;--ls-label:.02em;/* @kind font */
+/* Data — mono figures, always tabular */
+--size-data:14px;--size-data-lg:34px;
+--fvn-tabular:"tnum" 1,"cv01" 1;/* @kind font */
+}

@@ -1,0 +1,45 @@
+/* Gradient fields — the ONE approved gradient treatment in the system. A deep base with soft
+   blooms entering from a corner: light falling across a dark surface, never a band chart.
+   Never behind body copy, a table, a form, a card, a button or a dialog, and never two fields
+   in one view. A field carries a lockup, a statement, or nothing.
+
+   Every bloom falls off through four alpha stops, so its edge dissolves rather than ends. A
+   coarse monochrome grain sits over the whole field — screened on dark grounds, multiplied at
+   roughly half strength on light ones. Grain is permitted on a field and nowhere else: not on
+   paper, not on a card, not behind type. */
+:root{
+
+/* — The five core fields — */
+--field-dawn:radial-gradient(circle at 88% 2%, rgba(232,200,154,.95) 0%, rgba(232,200,154,.51) 13%, rgba(232,200,154,.10) 26%, rgba(232,200,154,0) 42%), radial-gradient(circle at 72% 20%, rgba(130,158,196,.56) 0%, rgba(130,158,196,.30) 16%, rgba(130,158,196,.06) 33%, rgba(130,158,196,0) 54%), linear-gradient(132deg, #101E38 0%, #1A3156 33%, #2C4A80 67%, #3E67A0 100%);/* @kind other */
+--field-meridian:radial-gradient(circle at 97% 48%, rgba(247,227,218,.78) 0%, rgba(247,227,218,.42) 16%, rgba(247,227,218,.09) 32%, rgba(247,227,218,0) 52%), radial-gradient(circle at 16% 92%, rgba(19,28,45,.95) 0%, rgba(19,28,45,.51) 18%, rgba(19,28,45,.10) 37%, rgba(19,28,45,0) 60%), linear-gradient(118deg, #1E2F6B 0%, #5F69CB 100%);/* @kind other */
+--field-ember-dusk:radial-gradient(circle at 6% 98%, rgba(227,117,61,.88) 0%, rgba(227,117,61,.48) 15%, rgba(227,117,61,.10) 31%, rgba(227,117,61,0) 50%), radial-gradient(circle at 62% 26%, rgba(90,100,192,.58) 0%, rgba(90,100,192,.31) 17%, rgba(90,100,192,.06) 36%, rgba(90,100,192,0) 58%), linear-gradient(162deg, #111A2B 0%, #182742 50%, #2F4694 100%);/* @kind other */
+--field-deep:radial-gradient(circle at 80% 6%, rgba(90,100,192,.80) 0%, rgba(90,100,192,.43) 17%, rgba(90,100,192,.09) 35%, rgba(90,100,192,0) 56%), linear-gradient(148deg, #080F1C 0%, #122140 50%, #22367A 100%);/* @kind other */
+--field-first-light:radial-gradient(circle at 84% 10%, rgba(90,100,192,.26) 0%, rgba(90,100,192,.14) 17%, rgba(90,100,192,.03) 36%, rgba(90,100,192,0) 58%), radial-gradient(circle at 10% 94%, rgba(247,227,218,1) 0%, rgba(247,227,218,.54) 18%, rgba(247,227,218,.11) 37%, rgba(247,227,218,0) 60%), linear-gradient(140deg, #FCF3E4 0%, #EFD7C0 100%);/* @kind other */
+
+/* — Six secondary fields. The hue grounds its own frame, lit from one side, carrying its two
+     neighbours on the wheel and nothing further round it. One secondary per field, and never
+     in the same field as ember. These are fields, not colours. — */
+--field-verdigris:radial-gradient(130% 114% at 16% 6%, hsla(163,58%,90%,.6) 0%, hsla(163,54%,78%,.42) 26%, hsla(163,58%,66%,.23) 48%, hsla(163,58%,66%,.09) 70%, hsla(163,58%,66%,0) 90%), radial-gradient(78% 66% at 92% 34%, hsla(131,60%,54%,.55) 0%, hsla(131,56%,50%,.23) 38%, hsla(131,46%,46%,0) 70%), radial-gradient(64% 54% at 40% 96%, hsla(193,62%,60%,.5) 0%, hsla(193,56%,54%,.2) 40%, hsla(193,46%,50%,0) 72%), linear-gradient(152deg, hsla(159,54%,62%,1) 0%, hsla(163,56%,52%,1) 38%, hsla(171,60%,40%,1) 74%, hsla(175,62%,32%,1) 100%);/* @kind other */
+--field-harbour:radial-gradient(130% 114% at 90% 10%, hsla(199,82%,90%,.6) 0%, hsla(199,78%,78%,.42) 26%, hsla(199,82%,66%,.23) 48%, hsla(199,82%,66%,.09) 70%, hsla(199,82%,66%,0) 90%), radial-gradient(78% 66% at 14% 44%, hsla(225,84%,54%,.52) 0%, hsla(225,80%,50%,.22) 38%, hsla(225,70%,46%,0) 70%), radial-gradient(64% 54% at 62% 100%, hsla(169,86%,60%,.5) 0%, hsla(169,80%,54%,.2) 40%, hsla(169,70%,50%,0) 72%), linear-gradient(166deg, hsla(195,78%,62%,1) 0%, hsla(199,80%,52%,1) 38%, hsla(207,84%,40%,1) 74%, hsla(211,86%,32%,1) 100%);/* @kind other */
+--field-iris:radial-gradient(130% 114% at 10% 88%, hsla(261,70%,90%,.6) 0%, hsla(261,66%,78%,.42) 26%, hsla(261,70%,66%,.23) 48%, hsla(261,70%,66%,.09) 70%, hsla(261,70%,66%,0) 90%), radial-gradient(78% 66% at 86% 22%, hsla(291,72%,54%,.5) 0%, hsla(291,68%,50%,.21) 38%, hsla(291,58%,46%,0) 70%), radial-gradient(64% 54% at 34% 8%, hsla(227,74%,60%,.55) 0%, hsla(227,68%,54%,.22) 40%, hsla(227,58%,50%,0) 72%), linear-gradient(138deg, hsla(257,66%,62%,1) 0%, hsla(261,68%,52%,1) 38%, hsla(269,72%,40%,1) 74%, hsla(273,74%,32%,1) 100%);/* @kind other */
+--field-brass:radial-gradient(130% 114% at 86% 4%, hsla(37,82%,90%,.6) 0%, hsla(37,78%,78%,.42) 26%, hsla(37,82%,66%,.23) 48%, hsla(37,82%,66%,.09) 70%, hsla(37,82%,66%,0) 90%), radial-gradient(78% 66% at 8% 92%, hsla(11,84%,54%,.58) 0%, hsla(11,80%,50%,.24) 38%, hsla(11,70%,46%,0) 70%), radial-gradient(64% 54% at 54% 46%, hsla(57,86%,60%,.42) 0%, hsla(57,80%,54%,.17) 40%, hsla(57,70%,50%,0) 72%), linear-gradient(158deg, hsla(33,78%,62%,1) 0%, hsla(37,80%,52%,1) 38%, hsla(45,84%,40%,1) 74%, hsla(49,86%,32%,1) 100%);/* @kind other */
+--field-clay-rose:radial-gradient(130% 114% at 18% 10%, hsla(17,74%,94%,.6) 0%, hsla(17,70%,83%,.42) 26%, hsla(17,74%,71%,.23) 48%, hsla(17,74%,71%,.09) 70%, hsla(17,74%,71%,0) 90%), radial-gradient(78% 66% at 88% 62%, hsla(41,68%,64%,.46) 0%, hsla(41,64%,60%,.19) 38%, hsla(41,62%,46%,0) 70%), radial-gradient(64% 54% at 44% 100%, hsla(357,70%,70%,.48) 0%, hsla(357,64%,64%,.19) 40%, hsla(357,62%,50%,0) 72%), linear-gradient(146deg, hsla(13,62%,72%,1) 0%, hsla(17,64%,62%,1) 38%, hsla(25,68%,50%,1) 74%, hsla(29,70%,42%,1) 100%);/* @kind other */
+--field-slate-mist:radial-gradient(130% 114% at 92% 86%, hsla(216,64%,94%,.6) 0%, hsla(216,60%,87%,.42) 26%, hsla(216,64%,75%,.23) 48%, hsla(216,64%,75%,.09) 70%, hsla(216,64%,75%,0) 90%), radial-gradient(78% 66% at 12% 26%, hsla(190,56%,72%,.42) 0%, hsla(190,52%,68%,.18) 38%, hsla(190,52%,46%,0) 70%), radial-gradient(64% 54% at 62% 6%, hsla(240,58%,78%,.4) 0%, hsla(240,52%,72%,.16) 40%, hsla(240,52%,50%,0) 72%), linear-gradient(170deg, hsla(212,50%,80%,1) 0%, hsla(216,52%,70%,1) 38%, hsla(224,56%,58%,1) 74%, hsla(228,58%,50%,1) 100%);/* @kind other */
+
+/* — Grain. Fields only. Screen on dark grounds, multiply at --grain-op-light on light ones. — */
+--grain-src:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");/* @kind other */
+--grain-op:.18;/* @kind other */
+--grain-op-light:.086;/* @kind other */
+--grain-scale:290px;/* @kind other */
+
+/* — The two gradient fills the coin may take, and only when it stands alone as the bug.
+     Never on the horizontal or stacked lockup, and never on the wordmark. — */
+--bug-fill-ember:linear-gradient(212deg, #F7D2B2 0%, #EEA97C 38%, #E3753D 74%, #C95E2B 100%);/* @kind other */
+--bug-fill-field:radial-gradient(circle at 88% 10%, rgba(212,178,126,.95) 0%, rgba(212,178,126,.45) 14%, rgba(212,178,126,0) 28%), linear-gradient(34deg, #14204A 0%, #1F3168 34%, #34479B 60%, #5A64C0 84%, #7079CE 100%);/* @kind other */
+
+/* Arch edge — semicircles cut OUT of the bottom edge of a sheet. 11px radius, 8px gap,
+   30px pitch. Scale all three together with the sheet. */
+--arch-r:11px;/* @kind spacing */
+--arch-gap:8px;/* @kind spacing */
+--arch-step:30px;/* @kind spacing */
+}

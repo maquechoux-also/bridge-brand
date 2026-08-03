@@ -1,0 +1,65 @@
+:root{
+/* — Royal: the brand. Leads. Primary action, links, accent type. Ramp per the manual's
+     colour register — a muted steel-navy blue, not a saturated one. — */
+--royal-900:#131F45;--royal-800:#1F3168;--royal-700:#2A3E85;--royal-600:#3B4E9C;--royal-500:#5A64C0;--royal-400:#838AD0;--royal-300:#A9AEE0;--royal-200:#CCCFEE;--royal-100:#E7E9F8;--royal-50:#F4F5FC;
+/* — Ink: navy. All primary text, dark surfaces, the floor. Never the brand colour. — */
+--ink-950:#0A1220;--ink-900:#131C2D;--ink-800:#13223B;--ink-700:#1B2C48;--ink-600:#24395C;--ink-500:#33496F;--ink-400:#5A6A87;--ink-300:#93A0B5;--ink-200:#C3CBD8;--ink-100:#E3E7EE;--ink-50:#F2F4F8;
+/* — Paper: warm cream and blush. Two light grounds. Bridge reads as a document. — */
+--paper-000:#FFFDF9;--paper-50:#FCF5EA;--paper-100:#F9EEDD;--paper-200:#F5E7D4;--paper-300:#F1DCCB;--paper-400:#E3C9B4;
+/* — Graphite: cool neutrals for body text + hairlines — */
+--graphite-900:#12161F;--graphite-700:#333A4A;--graphite-500:#5C6577;--graphite-400:#848D9E;--graphite-300:#A9B0BF;--graphite-200:#D3D7E0;--graphite-100:#E9EBF0;
+/* — Ember: the single accent. One element per view, or none. — */
+--ember-700:#A9501F;--ember-600:#C3612C;--ember-500:#E3753D;--ember-400:#EE9160;--ember-300:#F5B592;--ember-200:#F9D2BB;--ember-100:#FBE4D6;
+
+/* — Bloom hues. THESE ARE NOT COLOURS. Each exists only inside a gradient field: never a
+     flat fill, a button, a badge, a border, a type colour or a chart series. The seven flat
+     colours above are closed — blooms are how the palette extends. — */
+--bloom-gold:#E8C89A;--bloom-blush:#F7E3DA;--bloom-cobalt:#5A64C0;
+/* Six secondaries. One per field, and never in the same field as ember. */
+--bloom-verdigris:#3E9E82;--bloom-harbour:#1F86B4;--bloom-iris:#7A4FD0;--bloom-brass:#D79A2B;--bloom-clay-rose:#E88C72;--bloom-slate-mist:#8FB0E8;
+
+/* — Semantic status — */
+--green-600:#2E6B52;--green-100:#DDEBE3;--amber-600:#9A6A14;--amber-100:#F6EBD3;--red-600:#9B2C2C;--red-100:#F4DEDE;--teal-600:#17697B;--teal-100:#DAEAEE;
+
+/* ——— Semantic aliases: use these in components ——— */
+--surface-page:var(--paper-100);
+--surface-card:var(--paper-000);
+--surface-sunken:var(--paper-200);
+--surface-blush:var(--paper-300);
+--surface-inverse:var(--ink-900);
+--surface-inverse-soft:var(--ink-800);
+--surface-brand:var(--royal-800);
+--surface-accent-soft:var(--royal-50);
+--surface-ember-soft:var(--ember-100);
+
+--text-primary:var(--ink-900);
+--text-body:var(--graphite-700);
+--text-muted:var(--graphite-500);
+--text-inverse:var(--paper-100);
+--text-inverse-muted:var(--ink-300);
+--text-accent:var(--royal-800);
+--text-ember:var(--ember-700);
+--text-link:var(--royal-800);
+--text-link-hover:var(--royal-900);
+
+--border-hairline:rgba(19,28,45,.10);
+--border-default:rgba(19,28,45,.16);
+--border-strong:rgba(19,28,45,.28);
+--border-inverse:rgba(249,238,221,.16);
+--border-focus:var(--royal-600);
+
+--action-primary-bg:var(--royal-800);
+--action-primary-bg-hover:var(--royal-700);
+--action-primary-bg-active:var(--royal-900);
+--action-primary-fg:var(--paper-100);
+--action-secondary-bg:var(--paper-000);
+--action-secondary-fg:var(--ink-900);
+--action-ghost-fg:var(--royal-800);
+--action-inverse-bg:var(--paper-100);
+--action-inverse-fg:var(--ink-900);
+
+--status-verified-fg:var(--green-600);--status-verified-bg:var(--green-100);
+--status-pending-fg:var(--amber-600);--status-pending-bg:var(--amber-100);
+--status-risk-fg:var(--red-600);--status-risk-bg:var(--red-100);
+--status-info-fg:var(--teal-600);--status-info-bg:var(--teal-100);
+}

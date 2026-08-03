@@ -1,0 +1,434 @@
+<!-- @dsCard group="Website" viewport="1280x720" name="bridgebenefits.com" subtitle="Marketing site: home, how it works, evidence library, estimator, why us" -->
+<!-- @startingPoint section="Website" subtitle="Bridge marketing site — full click-through" viewport="1280x720" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bridge Benefits</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{background:var(--surface-page)}</style></head>
+<body><div id="root"></div>
+<script type="text/babel">
+const { Wordmark, Button, Icon, ArchEdge, GradientField, BrandMarker } = window.BridgeBenefitsDesignSystem_924a09;
+
+function SiteHeader({ route, go }) {
+  const items = [["mechanism","How it works"],["research","Research"],["estimator","Estimate"],["about","Why us"]];
+  return (
+    <header style={{ position: "sticky", top: 0, zIndex: 30, background: "rgba(250,246,240,.86)", backdropFilter: "var(--blur-veil)", WebkitBackdropFilter: "var(--blur-veil)", borderBottom: "1px solid var(--border-hairline)" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 40px", height: 68, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <a href="#" onClick={(e)=>{e.preventDefault();go("home")}} style={{ borderBottom: "none" }}><Wordmark size="sm" /></a>
+        <nav style={{ display: "flex", gap: 28, alignItems: "center" }}>
+          {items.map(([k, label]) => (
+            <a key={k} href="#" onClick={(e)=>{e.preventDefault();go(k)}} style={{ fontSize: 14, color: route === k ? "var(--text-primary)" : "var(--text-body)", borderBottom: "none" }}>{label}</a>
+          ))}
+          <span style={{ width: 1, height: 22, background: "var(--border-hairline)" }} />
+          <Button size="sm" variant="ghost">Sign in</Button>
+          <Button size="sm" iconRight="arrow-right" onClick={()=>go("estimator")}>Book a review</Button>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+/* A gradient field section — the system's one approved gradient. Carries a statement, never body copy. */
+function FieldSection({ height = 420, field = "dawn", children }) {
+  return (
+    <GradientField field={field} minHeight={height} padding="0" style={{ display: "block" }}>
+      <div style={{ position: "relative", maxWidth: 1200, margin: "0 auto", padding: "0 40px" }}>{children}</div>
+    </GradientField>
+  );
+}
+
+function Section({ children, tone = "paper", pad = 96 }) {
+  const bg = { paper: "var(--surface-page)", card: "var(--paper-000)", sunken: "var(--paper-200)" }[tone];
+  return (
+    <section style={{ background: bg, borderTop: "1px solid var(--border-hairline)" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: pad + "px 40px" }}>{children}</div>
+    </section>
+  );
+}
+
+function Eyebrow({ children }) {
+  return <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--text-muted)" }}>{children}</div>;
+}
+
+function SiteFooter({ go }) {
+  const cols = [["Product",["How it works","Plan documents","Substantiation","Pricing"]],["Research",["Evidence library","Rulings we rely on","Method notes","Outcomes data"]],["Company",["Why Bridge","Advisers","Security","Contact"]]];
+  return (
+    <footer style={{ background: "var(--ink-950)", color: "var(--ink-300)" }}>
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "64px 40px 40px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.4fr repeat(3,1fr)", gap: 40 }}>
+          <div>
+            <Wordmark size="md" tone="inverse" />
+            <p style={{ marginTop: 18, fontSize: 13.5, lineHeight: 1.65, color: "var(--ink-300)", maxWidth: "30ch" }}>One bridge between physical health and financial wellness, built for employers whose accountants ask hard questions.</p>
+          </div>
+          {cols.map(([h, links]) => (
+            <div key={h}>
+              <div style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, letterSpacing: ".14em", textTransform: "uppercase", color: "rgba(147,160,181,.7)" }}>{h}</div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 9, marginTop: 14 }}>
+                {links.map(l => <a key={l} href="#" onClick={(e)=>e.preventDefault()} style={{ fontSize: 13.5, color: "var(--ink-200)", borderBottom: "none" }}>{l}</a>)}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div style={{ marginTop: 48, height: 1, background: "var(--border-inverse)" }} />
+        <div style={{ marginTop: 28, display: "flex", justifyContent: "space-between", gap: 24, fontSize: 11.5, fontFamily: "var(--font-mono)", letterSpacing: ".03em", color: "rgba(147,160,181,.65)" }}>
+          <span>© 2026 Bridge Benefits, Inc.</span>
+          <span style={{ maxWidth: "62ch", lineHeight: 1.6 }}>Bridge does not provide tax or legal advice. Plan documents are reviewed by licensed counsel; employers should confirm treatment with their own CPA.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+Object.assign(window, { SiteHeader, SiteFooter, FieldSection, Section, Eyebrow });
+</script>
+<script type="text/babel">
+const { Button, Card, Badge, Stat, Callout, Icon, ArchEdge, DataTable } = window.BridgeBenefitsDesignSystem_924a09;
+
+function HomeScreen({ go }) {
+  return (
+    <div>
+      <FieldSection height={520} field="dawn">
+        <div style={{ padding: "112px 0 96px", maxWidth: 760 }}>
+          <Eyebrow><span style={{ color: "var(--ink-300)" }}>Section 125 · Preventive care · Payroll integrated</span></Eyebrow>
+          <h1 style={{ color: "var(--paper-100)", fontSize: 60, lineHeight: 1.04, letterSpacing: "-.032em", fontWeight: 500, marginTop: 22 }}>The tax position, the ruling it rests on, and the limits — before the savings number.</h1>
+          <p style={{ color: "var(--ink-200)", fontSize: 18, lineHeight: 1.62, marginTop: 24, maxWidth: "58ch" }}>Bridge runs a preventive-care benefit inside your existing payroll. Your CPA gets the plan document, the substantiation method, and the two rulings we rely on — on day one, unprompted.</p>
+          <div style={{ display: "flex", gap: 12, marginTop: 34 }}>
+            <Button variant="inverse" iconRight="arrow-right" onClick={()=>go("estimator")}>See your position</Button>
+            <Button variant="ghost" style={{ color: "var(--paper-100)" }} icon="file-text" onClick={()=>go("research")}>Read the compliance file</Button>
+          </div>
+          <div style={{ display: "flex", gap: 26, marginTop: 44, flexWrap: "wrap" }}>
+            {[["Plan documents reviewed by ERISA counsel","shield-check"],["Substantiation logged per participant","file-text"],["No claim without a citation","scale"]].map(([t, i]) => (
+              <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--ink-200)", fontSize: 13 }}><Icon name={i} size={15} />{t}</span>
+            ))}
+          </div>
+        </div>
+      </FieldSection>
+
+      <Section tone="card" pad={72}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 32 }}>
+          <Stat value="$573" label="Average annual employer FICA reduction per participating employee" footnote="Bridge book of business, 2025 · n=14,208" />
+          <Stat value="0" label="Adverse determinations across plans filed since 2021" footnote="Audited by Withrow &amp; Cole LLP" />
+          <Stat value="9 days" label="Median time from census upload to signed plan document" footnote="Trailing 12 months" />
+          <Stat value="100%" label="Of participants substantiated monthly, with the log available to your CPA" footnote="Method note MN-04" />
+        </div>
+      </Section>
+
+      <Section>
+        <div style={{ display: "grid", gridTemplateColumns: "0.9fr 1.1fr", gap: 72, alignItems: "start" }}>
+          <div>
+            <Eyebrow>The mechanism</Eyebrow>
+            <h2 style={{ fontSize: 36, lineHeight: 1.12, letterSpacing: "-.022em", marginTop: 16 }}>One bridge: physical health on one side, financial wellness on the other.</h2>
+            <p style={{ marginTop: 18 }}>Employees engage with a preventive-care programme through payroll. Pre-tax premium reduces the wage base both sides pay FICA on. The employer keeps a share of the reduction; the employee keeps the rest, plus the care.</p>
+            <Button variant="secondary" iconRight="arrow-right" onClick={()=>go("mechanism")}>Walk through it line by line</Button>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <Callout tone="evidence" title="What this is" citation="IRC §125 · Rev. Rul. 2002-3">A cafeteria plan with a preventive-care component, funded by employee pre-tax contributions and administered with per-participant substantiation.</Callout>
+            <Callout tone="caution" title="What this is not">Not a tax credit. Not a loophole. Not a way to reduce taxable wages without a real benefit being delivered. If a vendor promises the saving without the care, walk away.</Callout>
+            <Callout tone="legal" citation="Method note MN-04">Employer results vary with participation, wage mix and state unemployment rates. Bridge models your position from your own census before quoting a figure.</Callout>
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="card">
+        <Eyebrow>Objections we expect</Eyebrow>
+        <h2 style={{ fontSize: 30, letterSpacing: "-.02em", marginTop: 14, marginBottom: 32 }}>The three things your CPA will say first.</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+          {[["\u201CThis sounds too good to be true.\u201D","So we lead with the ruling, not the number. Read Rev. Rul. 2002-3 and CCA 201703013, then decide whether the arithmetic follows.","Read the rulings"],
+            ["\u201CWhat happens under audit?\u201D","Every participant month is substantiated and logged. We produce the file, indexed, within two business days of a request — and we have never had an adverse determination.","See the audit file"],
+            ["\u201CWho carries the risk?\u201D","Plan documents are drafted and reviewed by outside ERISA counsel, and we name the standard we hold ourselves to in writing.","Read the standard"]].map(([q, a, cta]) => (
+            <Card key={q} tone="paper" padding="lg" interactive>
+              <div style={{ fontSize: 19, lineHeight: 1.35, letterSpacing: "-.012em", color: "var(--text-primary)", fontWeight: 500 }}>{q}</div>
+              <p style={{ fontSize: 14, marginTop: 12, marginBottom: 16 }}>{a}</p>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--text-link)" }}>{cta}<Icon name="arrow-right" size={14} /></span>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      <Section tone="sunken">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64, alignItems: "center" }}>
+          <div>
+            <Eyebrow>Worked example</Eyebrow>
+            <h2 style={{ fontSize: 30, letterSpacing: "-.02em", marginTop: 14 }}>A 142-employee fabrication shop, plan year 2026.</h2>
+            <p style={{ marginTop: 16 }}>Real structure, illustrative census. Every line is one your accountant can tie back to a payroll register.</p>
+            <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+              <Badge tone="verified" icon="shield-check">Substantiated</Badge>
+              <Badge tone="royal">Plan year 2026</Badge>
+            </div>
+          </div>
+          <DataTable caption="Estimated employer position" columns={[{ key: "item", label: "Line item" }, { key: "amt", label: "Annual", align: "right", numeric: true }]} rows={[
+            { item: "Participating employees", amt: "118" },
+            { item: "Wage base reduction", amt: "$1,062,000" },
+            { item: "Employer FICA reduction", amt: "$81,243" },
+            { item: "Bridge administration fee", amt: "($22,656)" },
+            { item: "Net employer position", amt: "$58,587" }
+          ]} />
+        </div>
+      </Section>
+
+      <FieldSection height={280} field="ember-dusk">
+        <div style={{ padding: "80px 0", display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 40 }}>
+          <div>
+            <h2 style={{ color: "var(--paper-100)", fontSize: 40, letterSpacing: "-.025em", lineHeight: 1.1, fontWeight: 500 }}>Send your CPA the file first.</h2>
+            <p style={{ color: "var(--ink-200)", marginTop: 14, fontSize: 16, maxWidth: "48ch" }}>No call required. Download the whole compliance package and read it before you speak to anyone here.</p>
+          </div>
+          <div style={{ display: "flex", gap: 12 }}>
+            <Button variant="inverse" icon="download">Download the package</Button>
+            <Button variant="ghost" style={{ color: "var(--paper-100)" }} iconRight="arrow-right" onClick={()=>go("estimator")}>Model my census</Button>
+          </div>
+        </div>
+      </FieldSection>
+    </div>
+  );
+}
+Object.assign(window, { HomeScreen });
+</script>
+<script type="text/babel">
+const { Card, Callout, Stat, Button, Icon, ArchEdge, DataTable, Badge } = window.BridgeBenefitsDesignSystem_924a09;
+
+const STEPS = [
+  ["01", "Census in", "You upload a payroll census. Nothing is signed and nothing is sold; we model your position and show the arithmetic.", "users"],
+  ["02", "Plan document", "Outside ERISA counsel drafts and reviews the §125 plan document for your entity. You and your CPA read it before adoption.", "file-text"],
+  ["03", "Payroll integration", "Pre-tax contributions run through your existing payroll provider. No parallel system, no employee bank details held by Bridge.", "landmark"],
+  ["04", "Care delivered", "Employees engage with the preventive-care programme. Participation is recorded per employee, per month.", "stethoscope"],
+  ["05", "Substantiation", "Each participant month is logged with the evidence behind it, and the log is available to you continuously — not on request.", "shield-check"],
+  ["06", "Reporting", "Monthly report to you and your CPA: participation, wage-base effect, and any records that need attention.", "chart-line"]
+];
+
+function MechanismScreen({ go }) {
+  return (
+    <div>
+      <div style={{ background: "var(--paper-000)", borderBottom: "1px solid var(--border-hairline)" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 40px" }}>
+          <Eyebrow>How it works</Eyebrow>
+          <h1 style={{ fontSize: 44, letterSpacing: "-.028em", lineHeight: 1.08, marginTop: 16, maxWidth: "20ch" }}>Six steps, and the limits of each one.</h1>
+          <p style={{ marginTop: 18, fontSize: 18, lineHeight: 1.6, maxWidth: "58ch" }}>Nothing here is proprietary. Read it, hand it to your accountant, and hold us to it.</p>
+        </div>
+      </div>
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "72px 40px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+          {STEPS.map(([n, t, d, ic]) => (
+            <Card key={n} padding="lg">
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: ".1em", color: "var(--ember-700)" }}>{n}</span>
+                <span style={{ color: "var(--royal-400)" }}><Icon name={ic} size={18} /></span>
+              </div>
+              <div style={{ fontSize: 19, letterSpacing: "-.012em", color: "var(--text-primary)", marginTop: 14, fontWeight: 500 }}>{t}</div>
+              <p style={{ fontSize: 14, margin: "8px 0 0" }}>{d}</p>
+            </Card>
+          ))}
+        </div>
+        <div style={{ margin: "64px 0 48px" }}><ArchEdge align="center" width={120} /></div>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 56, alignItems: "start" }}>
+          <div>
+            <h2 style={{ fontSize: 30, letterSpacing: "-.02em" }}>Where the money actually moves</h2>
+            <p style={{ marginTop: 14 }}>One employee, one month, at a $4,600 monthly wage. The same table appears in your monthly report with your own figures.</p>
+            <DataTable dense caption="Per participant, per month" style={{ marginTop: 18 }} columns={[{ key: "l", label: "Line" }, { key: "v", label: "Amount", align: "right", numeric: true }]} rows={[
+              { l: "Gross wage", v: "$4,600.00" },
+              { l: "Pre-tax §125 contribution", v: "($625.00)" },
+              { l: "Adjusted wage base", v: "$3,975.00" },
+              { l: "Employer FICA at 7.65%", v: "$304.09" },
+              { l: "Employer FICA, unadjusted", v: "$351.90" },
+              { l: "Employer reduction", v: "$47.81" }
+            ]} />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <Callout tone="evidence" title="The two rulings this rests on" citation="Rev. Rul. 2002-3 · CCA 201703013">Both are linked in full in the evidence library. We summarise them in plain language, then link the primary text so you can check the summary.</Callout>
+            <Callout tone="caution" title="Two positions counsel flagged">Fixed-indemnity payments and the treatment of employees below the standard deduction. Both are disclosed to every employer before adoption, in writing.</Callout>
+            <Card tone="inverse" padding="lg">
+              <Stat tone="inverse" value="Two business days" label="Time to produce a complete, indexed audit file for any plan year" footnote="Service standard SS-01 · contractual" />
+              <div style={{ marginTop: 18 }}><Button variant="inverse" size="sm" iconRight="arrow-right" onClick={() => go("research")}>Read the standard</Button></div>
+            </Card>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+Object.assign(window, { MechanismScreen });
+</script>
+<script type="text/babel">
+const { Card, Badge, Tag, Input, Tabs, Breadcrumb, Button, Icon, Callout } = window.BridgeBenefitsDesignSystem_924a09;
+
+const DOCS = [
+  { t: "Rev. Rul. 2002-3", k: "Ruling", d: "The boundary case: what a §125 arrangement may not do when the premium is funded by the same benefit it buys.", y: "2002", tone: "verified", tag: "Primary source" },
+  { t: "CCA 201703013", k: "Memorandum", d: "Chief Counsel Advice on fixed-indemnity payments and their treatment when premiums are pre-tax.", y: "2017", tone: "verified", tag: "Primary source" },
+  { t: "Method note MN-04 — Substantiation", k: "Method", d: "How Bridge records participation per employee per month, what is retained, and for how long.", y: "2026", tone: "info", tag: "Bridge method" },
+  { t: "Outcomes: 14,208 participants", k: "Data", d: "Engagement, claims and FICA outcomes across the Bridge book of business, with method and exclusions stated.", y: "2025", tone: "info", tag: "Bridge data" },
+  { t: "Independent review — Withrow & Cole LLP", k: "Review", d: "Outside counsel's read of the plan structure, including the two positions they flagged as requiring employer disclosure.", y: "2025", tone: "pending", tag: "Third party" },
+  { t: "What we will not claim", k: "Position", d: "The savings figures, mechanisms and marketing claims Bridge refuses to make, and why.", y: "2026", tone: "neutral", tag: "Bridge position" }
+];
+
+function ResearchScreen({ go }) {
+  const [tab, setTab] = React.useState("all");
+  const [q, setQ] = React.useState("");
+  const rows = DOCS.filter(d => (tab === "all" || d.k.toLowerCase() === tab) && (d.t + d.d).toLowerCase().includes(q.toLowerCase()));
+  return (
+    <div>
+      <div style={{ background: "var(--paper-000)", borderBottom: "1px solid var(--border-hairline)" }}>
+        <div style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 40px 0" }}>
+          <Breadcrumb items={[{ label: "Bridge", href: "#" }, { label: "Research" }]} />
+          <h1 style={{ fontSize: 40, letterSpacing: "-.026em", lineHeight: 1.1, marginTop: 18 }}>Evidence library</h1>
+          <p style={{ marginTop: 14, maxWidth: "62ch" }}>Everything the plan rests on, in public. Primary sources are linked to the IRS text; our own method notes and data carry their exclusions on the same page.</p>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 24, marginTop: 26 }}>
+            <Tabs value={tab} onChange={setTab} items={[{ value: "all", label: "All", count: DOCS.length }, { value: "ruling", label: "Rulings" }, { value: "method", label: "Method notes" }, { value: "data", label: "Data" }, { value: "review", label: "Reviews" }]} />
+            <div style={{ paddingBottom: 10 }}><Input size="sm" icon="search" placeholder="Search the library" value={q} onChange={e => setQ(e.target.value)} style={{ width: 240 }} /></div>
+          </div>
+        </div>
+      </div>
+      <div style={{ maxWidth: 1200, margin: "0 auto", padding: "40px 40px 96px", display: "grid", gridTemplateColumns: "1fr 320px", gap: 40, alignItems: "start" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {rows.map(d => (
+            <Card key={d.t} interactive padding="md">
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 20 }}>
+                <div>
+                  <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                    <Badge tone={d.tone}>{d.tag}</Badge>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: "var(--text-muted)" }}>{d.k} · {d.y}</span>
+                  </div>
+                  <div style={{ fontSize: 18, letterSpacing: "-.012em", color: "var(--text-primary)", marginTop: 10, fontWeight: 500 }}>{d.t}</div>
+                  <p style={{ fontSize: 14, margin: "8px 0 0", maxWidth: "68ch" }}>{d.d}</p>
+                </div>
+                <div style={{ display: "flex", gap: 6, alignItems: "flex-start", color: "var(--text-muted)" }}><Icon name="download" size={16} /><Icon name="external-link" size={16} /></div>
+              </div>
+            </Card>
+          ))}
+          {rows.length === 0 && <Card tone="sunken"><span style={{ fontSize: 14 }}>Nothing matches that. Everything we hold is listed under “All”.</span></Card>}
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, position: "sticky", top: 92 }}>
+          <Card tone="accent" eyebrow="For your accountant" title="The whole file, zipped">
+            <p style={{ fontSize: 13.5, margin: "0 0 14px" }}>Plan document, substantiation method, both rulings, and the independent review — 6 files, 2.1 MB.</p>
+            <Button size="sm" icon="download">Download the package</Button>
+          </Card>
+          <Card padding="md">
+            <div style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--text-muted)" }}>Filter by industry</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 7, marginTop: 12 }}>
+              {["Manufacturing", "Engineering", "Logistics", "Construction", "Healthcare"].map((t, i) => <Tag key={t} selected={i === 0}>{t}</Tag>)}
+            </div>
+          </Card>
+          <Callout tone="legal" citation="Updated 12 Jan 2026">Documents are versioned. Superseded versions stay available so you can see what changed and when.</Callout>
+        </div>
+      </div>
+    </div>
+  );
+}
+Object.assign(window, { ResearchScreen });
+</script>
+<script type="text/babel">
+const { Card, Input, Select, Checkbox, Button, Stat, Callout, Badge, DataTable, Toast, Dialog, Tabs } = window.BridgeBenefitsDesignSystem_924a09;
+
+function EstimatorScreen({ go }) {
+  const [emp, setEmp] = React.useState(142);
+  const [wage, setWage] = React.useState(68400);
+  const [rate, setRate] = React.useState(0.83);
+  const [sent, setSent] = React.useState(false);
+  const [dialog, setDialog] = React.useState(false);
+  const part = Math.round(emp * rate);
+  const contrib = 625 * 12;
+  const base = part * contrib;
+  const fica = base * 0.0765;
+  const fee = part * 16 * 12;
+  const money = n => "$" + Math.round(n).toLocaleString();
+  return (
+    <div style={{ maxWidth: 1200, margin: "0 auto", padding: "56px 40px 96px" }}>
+      <Eyebrow>Estimate</Eyebrow>
+      <h1 style={{ fontSize: 40, letterSpacing: "-.026em", marginTop: 14 }}>Model your position before you talk to us.</h1>
+      <p style={{ marginTop: 14, maxWidth: "62ch" }}>This is an estimate from three inputs, not a quote. A real figure comes from your census, and we show you the same arithmetic when we produce it.</p>
+      <div style={{ display: "grid", gridTemplateColumns: "380px 1fr", gap: 32, marginTop: 36, alignItems: "start" }}>
+        <Card padding="lg">
+          <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+            <Input label="Employees on payroll" prefix="#" value={emp} onChange={e => setEmp(+e.target.value || 0)} hint="Full-time W-2 only." />
+            <Input label="Average annual wage" prefix="$" value={wage} onChange={e => setWage(+e.target.value || 0)} />
+            <Select label="Industry" options={["Manufacturing", "Engineering services", "Logistics", "Construction"]} />
+            <Select label="Expected participation" value={String(rate)} onChange={e => setRate(+e.target.value)} options={[{ value: "0.65", label: "Conservative — 65%" }, { value: "0.83", label: "Typical — 83%" }, { value: "0.92", label: "High — 92%" }]} hint="Bridge book median is 83%." />
+            <Checkbox defaultChecked label="Send the assumptions to our CPA" description="They receive the same worksheet you see here." />
+            <Button iconRight="arrow-right" onClick={() => setDialog(true)}>Request a modelled figure</Button>
+          </div>
+        </Card>
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <Card tone="inverse" padding="lg">
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 28 }}>
+              <Stat tone="inverse" value={money(fica - fee)} label="Estimated net annual employer position" footnote="After Bridge administration fee" />
+              <Stat tone="inverse" value={part.toLocaleString()} label="Participating employees at this rate" footnote={Math.round(rate * 100) + "% of " + emp} />
+              <Stat tone="inverse" value={money((fica - fee) / Math.max(part, 1))} label="Per participating employee, per year" footnote="Estimate only" />
+            </div>
+          </Card>
+          <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 20, alignItems: "start" }}>
+            <DataTable caption="Estimate worksheet" columns={[{ key: "l", label: "Line item" }, { key: "v", label: "Annual", align: "right", numeric: true }]} rows={[
+              { l: "Participating employees", v: part.toLocaleString() },
+              { l: "Pre-tax contribution per participant", v: money(contrib) },
+              { l: "Total wage base reduction", v: money(base) },
+              { l: "Employer FICA reduction (7.65%)", v: money(fica) },
+              { l: "Bridge administration fee", v: "(" + money(fee) + ")" },
+              { l: "Net employer position", v: money(fica - fee) }
+            ]} />
+            <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <Callout tone="caution" title="What this estimate ignores">State unemployment insurance, workers' compensation base effects, employees below the standard deduction, and any mid-year census change.</Callout>
+              <Callout tone="legal" citation="Assumptions · rev 2026-01">Contribution fixed at $625/month; FICA at 7.65%; fee at $16 per participant per month. Change any of these and the figure changes.</Callout>
+            </div>
+          </div>
+        </div>
+      </div>
+      <Dialog open={dialog} eyebrow="Before we model" title="Send this worksheet to your accountant?" onClose={() => setDialog(false)}
+        footer={<><Button variant="ghost" size="sm" onClick={() => setDialog(false)}>Not yet</Button><Button size="sm" onClick={() => { setDialog(false); setSent(true); }}>Send the worksheet</Button></>}>
+        They will receive these assumptions, the two rulings the plan rests on, and the method note behind the substantiation log. We do not call them.
+      </Dialog>
+      {sent && <div style={{ position: "fixed", right: 24, bottom: 24, zIndex: 50 }}><Toast tone="success" title="Worksheet sent" onClose={() => setSent(false)}>Copied to you and your accountant.</Toast></div>}
+    </div>
+  );
+}
+Object.assign(window, { EstimatorScreen });
+</script>
+<script type="text/babel">
+const { Card, Callout, Button, Icon, Badge, ArchEdge, Stat } = window.BridgeBenefitsDesignSystem_924a09;
+
+function AboutScreen({ go }) {
+  return (
+    <div>
+      <FieldSection height={340} field="meridian">
+        <div style={{ padding: "88px 0 72px", maxWidth: 720 }}>
+          <Eyebrow><span style={{ color: "var(--ink-300)" }}>Why Bridge</span></Eyebrow>
+          <h1 style={{ color: "var(--paper-100)", fontSize: 48, letterSpacing: "-.03em", lineHeight: 1.06, fontWeight: 500, marginTop: 20 }}>This category earned its reputation. We plan to spend a decade undoing it.</h1>
+          <p style={{ color: "var(--ink-200)", fontSize: 17, lineHeight: 1.62, marginTop: 20, maxWidth: "56ch" }}>Employers have been sold Section 125 arrangements by people who would not put the mechanism in writing. We publish ours, name our limits, and expect to be checked.</p>
+        </div>
+      </FieldSection>
+      <Section tone="card">
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+          {[["We publish before we pitch", "Every ruling, method note and outcome file is public and versioned. Nothing is held back for the sales call."],
+            ["We name what we will not claim", "There is a document titled “What we will not claim”. It is the shortest and most-read thing we publish."],
+            ["We write for the sceptic", "Our copy is aimed at the accountant who has already said no once. If it does not survive that reader, we rewrite it."]].map(([t, d]) => (
+            <Card key={t} padding="lg"><div style={{ fontSize: 19, fontWeight: 500, letterSpacing: "-.012em", color: "var(--text-primary)" }}>{t}</div><p style={{ fontSize: 14, marginTop: 10, marginBottom: 0 }}>{d}</p></Card>
+          ))}
+        </div>
+      </Section>
+      <Section>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 64 }}>
+          <div>
+            <h2 style={{ fontSize: 30, letterSpacing: "-.02em" }}>Who reviews the work</h2>
+            <p style={{ marginTop: 14 }}>Plan documents are drafted and reviewed by outside ERISA counsel. Outcome data is reviewed annually by an independent accounting firm. Both name themselves; neither is a Bridge subsidiary.</p>
+            <div style={{ display: "flex", gap: 10, marginTop: 6 }}><Badge tone="verified" icon="shield-check">ERISA counsel on retainer</Badge><Badge tone="info">Annual independent review</Badge></div>
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28 }}>
+            <Stat value="2021" label="First plan year filed under the current structure" footnote="Continuous since" />
+            <Stat value="0" label="Adverse determinations to date" footnote="Across all filed plan years" />
+            <Stat value="46" label="Employers, all 50–900 employees" footnote="As at Jan 2026" />
+            <Stat value="2 days" label="Contractual audit-file turnaround" footnote="Service standard SS-01" />
+          </div>
+        </div>
+      </Section>
+    </div>
+  );
+}
+Object.assign(window, { AboutScreen });
+</script>
+<script type="text/babel">
+function Site(){
+  const [route,setRoute]=React.useState("home");
+  const go=(r)=>{setRoute(r);window.scrollTo(0,0)};
+  const S={home:HomeScreen,mechanism:MechanismScreen,research:ResearchScreen,estimator:EstimatorScreen,about:AboutScreen}[route];
+  return(<div><SiteHeader route={route} go={go}/><S go={go}/><SiteFooter go={go}/></div>);
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Site/>);
+</script></body></html>

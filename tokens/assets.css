@@ -1,0 +1,17 @@
+/* Brand vectors as mask tokens. Paths resolve relative to THIS file, so components and
+   consuming projects can use them wherever the token file sits. Masks, not <img>: the mark
+   is always single-colour and takes its colour from the surface it sits on. */
+:root{
+--mark-coin:url("../assets/bridge-coin.svg");/* @kind other */
+--mark-lockup:url("../assets/bridge-lockup-horizontal.svg");/* @kind other */
+--mark-wordmark:url("../assets/bridge-wordmark.svg");/* @kind other */
+--mark-lockup-stacked:url("../assets/bridge-lockup-stacked.svg");/* @kind other */
+--marker-substantiation:url("../assets/icon-substantiation.svg");/* @kind other */
+--marker-census:url("../assets/icon-census.svg");/* @kind other */
+--marker-bridge:url("../assets/icon-bridge.svg");/* @kind other */
+/* Native aspect ratios — the coin is very slightly wider than tall. */
+--mark-coin-ratio:1.0112;/* @kind other */
+--mark-lockup-ratio:4.4131;/* @kind other */
+--mark-wordmark-ratio:3.7396;/* @kind other */
+--mark-lockup-stacked-ratio:0.9674;/* @kind other */
+}

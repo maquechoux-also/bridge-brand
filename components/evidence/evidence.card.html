@@ -1,0 +1,32 @@
+<!-- @dsCard group="Components" viewport="900x680" name="Evidence" subtitle="Mechanism and ResourcePack — the two components that answer \"what's the catch?\"" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:var(--surface-page);font-family:var(--font-sans)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}</style>
+</head><body><div id="root"></div>
+<script type="text/babel">
+const { Mechanism, ResourcePack, Callout } = window.BridgeBenefitsDesignSystem_924a09;
+const steps = [
+  { label: "Your payroll stays where it is", body: "No change of provider, no change of carrier, no new line item. Bridge runs inside the payroll you already run." },
+  { label: "Employees complete a health risk assessment", body: "A clinical instrument, not a step count. This is what establishes medical care under §213(d)." },
+  { label: "Substantiated care produces an indemnity payment", body: "Employees who incur no substantiated care receive no payment. Nothing is paid on activity alone." },
+  { label: "Employer FICA liability falls", body: "Average net employer saving, per enrolled employee, per year.", figure: "$681" }
+];
+const docs = [
+  { name: "The legal position and its limits", meta: "PDF · 14 pp · reviewed Jan 2026", icon: "scale" },
+  { name: "How care is substantiated, per participant", meta: "PDF · 9 pp · reviewed Jan 2026", icon: "shield-check" },
+  { name: "Plan documents, unredacted", meta: "PDF · 41 pp · plan year 2026", icon: "file-text" },
+  { name: "What we will not claim", meta: "PDF · 2 pp · reviewed Jan 2026", icon: "x" }
+];
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <div className="grid">
+    <div>
+      <Mechanism title="How it actually works" steps={steps} />
+      <Callout tone="legal" citation="IRC §125 · §213(d) · CCA 202323006" style={{ marginTop: 20 }}>Not a tax credit and not a reduction in taxable wages. Indemnity payments made without actual, unreimbursed medical expense are taxable wages.</Callout>
+    </div>
+    <ResourcePack title="Read the file before you speak to us." body="Everything your accountant needs to clear this program, including the document listing the claims we refuse to make." items={docs} footnote="No form, no call, nothing needs your signature." />
+  </div>
+);
+</script></body></html>

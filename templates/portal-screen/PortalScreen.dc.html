@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Portal screen" description="Bridge employer-portal shell: Navy sidebar, breadcrumb top bar, stat row, data table." -->
+<helmet><script src="./ds-base.js"></script></helmet>
+<div style="display:flex;min-height:100vh;background:#F9EEDD;font-family:'Geist',system-ui,sans-serif">
+<aside style="width:236px;flex:0 0 236px;background:#0A1220;padding:6px 14px 20px;display:flex;flex-direction:column;gap:22px">
+<div style="padding:14px 14px 20px;border-bottom:1px solid rgba(249,238,221,.12)"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Wordmark" size="md" tone="inverse" hint-size="141px,32px"></x-import></div>
+<nav style="display:flex;flex-direction:column;gap:2px;font-size:13.5px">
+<span style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;background:rgba(249,238,221,.09);color:#F9EEDD"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Icon" name="layout-dashboard" size="16" hint-size="16px,16px"></x-import>Overview</span>
+<span style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;color:#93A0B5"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Icon" name="users" size="16" hint-size="16px,16px"></x-import>Census</span>
+<span style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;color:#93A0B5"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Icon" name="shield-check" size="16" hint-size="16px,16px"></x-import>Substantiation</span>
+<span style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;color:#93A0B5"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Icon" name="file-text" size="16" hint-size="16px,16px"></x-import>Documents</span>
+<span style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:5px;color:#93A0B5"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Icon" name="chart-line" size="16" hint-size="16px,16px"></x-import>Reports</span>
+</nav>
+<div style="margin-top:auto;border:1px solid rgba(249,238,221,.16);border-radius:8px;padding:14px">
+<div style="font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#93A0B5">Audit readiness</div>
+<div style="color:#F9EEDD;font-size:14px;margin-top:8px;line-height:1.45">File complete through Dec 2025</div>
+<div style="margin-top:10px"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Badge" tone="verified" icon="shield-check" hint-size="80px,20px">Ready</x-import></div>
+</div>
+</aside>
+<main style="flex:1;min-width:0">
+<div style="border-bottom:1px solid rgba(19,28,45,.10);background:#FFFDF9;padding:18px 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+<div><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Breadcrumb" hint-size="200px,18px"></x-import>
+<h1 style="font-size:26px;letter-spacing:-.018em;margin:8px 0 0;color:#131C2D;font-weight:500">Overview</h1></div>
+<div style="display:flex;gap:8px">
+<x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Button" variant="secondary" size="sm" icon="download" hint-size="130px,30px">Export the file</x-import>
+<x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Button" size="sm" iconRight="arrow-right" hint-size="150px,30px">Review exceptions</x-import>
+</div>
+</div>
+<div style="padding:28px 32px 56px;display:flex;flex-direction:column;gap:22px">
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+<x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Card" padding="md" hint-size="100%,130px"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Stat" value="118" label="A count that matters to the reader" footnote="of 142 on payroll" hint-size="100%,100px"></x-import></x-import>
+<x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Card" padding="md" hint-size="100%,130px"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Stat" value="$81,243" label="A money figure, tied to a register line" footnote="Plan year 2026" hint-size="100%,100px"></x-import></x-import>
+<x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Card" padding="md" hint-size="100%,130px"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Stat" value="100%" label="A completeness figure" footnote="Through Dec 2025" hint-size="100%,100px"></x-import></x-import>
+<x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Card" padding="md" hint-size="100%,130px"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Stat" value="2" label="Records needing attention" footnote="Both missing a DOB" hint-size="100%,100px"></x-import></x-import>
+</div>
+<x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Callout" tone="evidence" title="Your CPA has access" citation="Shared with the employer's accountant" hint-size="100%,90px">State plainly what the reader's adviser can already see without asking.</x-import>
+<x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.Card" padding="none" hint-size="100%,240px"><x-import component-from-global-scope="BridgeBenefitsDesignSystem_924a09.DataTable" caption="Recent activity" dc-props="{{ table }}" hint-size="100%,220px"></x-import></x-import>
+</div>
+</main>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      table: {
+        columns: [{ key: "d", label: "Date" }, { key: "e", label: "Event" }, { key: "w", label: "By" }, { key: "s", label: "State", align: "right" }],
+        rows: [
+          { d: "12 Jan", e: "December substantiation log closed", w: "Bridge", s: "Filed" },
+          { d: "09 Jan", e: "Census updated — 3 new hires added", w: "Dana Keel", s: "Applied" },
+          { d: "04 Jan", e: "Plan document v2026.1 adopted", w: "Outside counsel", s: "Signed" },
+          { d: "02 Jan", e: "Two records missing date of birth", w: "Bridge", s: "Open" }
+        ]
+      }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

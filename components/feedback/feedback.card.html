@@ -1,0 +1,27 @@
+<!-- @dsCard group="Components" viewport="700x320" name="Feedback — dialog, toast, tooltip" subtitle="Quiet confirmations; the scrim is Navy at 42% with a light veil blur" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Feedback</title><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{background:var(--surface-page);padding:20px;font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:14px}.lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}</style></head><body>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window.BridgeBenefitsDesignSystem_924a09;
+const { Dialog, Toast, Tooltip, Button } = NS;
+function Demo(){return(<div className="col" style={{gap:18}}>
+<div className="row" style={{gap:16,alignItems:"flex-start"}}>
+<Toast tone="success" title="Census uploaded">142 employees matched.</Toast>
+<Toast tone="caution" title="Two records need a date of birth" onClose={()=>{}}/>
+</div>
+<div className="row" style={{gap:24}}>
+<Tooltip label="Federal Insurance Contributions Act"><span style={{borderBottom:"1px dotted var(--border-strong)",fontSize:14}}>FICA</span></Tooltip>
+<Tooltip label="Downloads the signed plan document"><Button variant="secondary" size="sm" icon="download">Plan document</Button></Tooltip>
+</div>
+<div style={{position:"relative",height:150,border:"1px solid var(--border-hairline)",borderRadius:8,overflow:"hidden"}}>
+<div style={{position:"absolute",inset:0,transform:"scale(.86)"}}><Dialog eyebrow="Before you file" title="Send this to your CPA?" width={420} onClose={()=>{}} footer={<><Button variant="ghost" size="sm">Not yet</Button><Button size="sm">Send</Button></>} style={{position:"static"}}>They will receive the plan document, the substantiation method note, and the two rulings it rests on.</Dialog></div>
+</div>
+</div>)}
+ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body></html>

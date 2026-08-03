@@ -1,0 +1,24 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Core — buttons, cards, evidence" subtitle="Actions, surfaces, stamps and the evidence blocks that carry Bridge's proof" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Core</title><link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{background:var(--surface-page);padding:20px;font-family:var(--font-sans)}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.col{display:flex;flex-direction:column;gap:14px}.lbl{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}</style></head><body>
+<div id="root"></div>
+<script type="text/babel">
+const NS = window.BridgeBenefitsDesignSystem_924a09;
+const { Button, IconButton, Card, Badge, Tag, Stat, Callout } = NS;
+function Demo(){return(<div className="col">
+<div className="row"><Button>Request the file</Button><Button variant="secondary" icon="download">Download</Button><Button variant="ghost">Not yet</Button><Button variant="ember" iconRight="arrow-right">Start a review</Button><Button disabled>Disabled</Button></div>
+<div className="row"><Button size="sm">Small</Button><Button size="md">Medium</Button><Button size="lg">Large</Button><IconButton name="download" label="Download" variant="outline"/><IconButton name="ellipsis" label="More"/><IconButton name="check" label="Approve" variant="solid"/></div>
+<div className="row"><Badge tone="verified" icon="shield-check">Substantiated</Badge><Badge tone="pending">Under review</Badge><Badge tone="risk">Not eligible</Badge><Badge tone="info">Filed</Badge><Badge tone="royal">Plan year 2026</Badge><Tag selected>Manufacturing</Tag><Tag onRemove={()=>{}}>50–250 employees</Tag></div>
+<div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:14}}>
+<Card eyebrow="Position" title="Rev. Rul. 2002-3"><div style={{fontSize:13.5,lineHeight:1.6}}>The ruling that defines what a compliant §125 wellness arrangement may and may not do.</div></Card>
+<Card tone="inverse" padding="md"><Stat tone="inverse" value="$573" label="Average annual FICA saving per participating employee" footnote="Book of business, 2025 · n=14,208"/></Card>
+</div>
+<Callout tone="evidence" title="Where the saving comes from" citation="IRC §125 · Rev. Rul. 2002-3">Pre-tax premium reduces the wage base both the employer and employee pay FICA on. Nothing else changes.</Callout>
+</div>)}
+ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script>
+</body></html>

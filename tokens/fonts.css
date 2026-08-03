@@ -1,0 +1,5 @@
+/* Cormorant Garamond (display + wordmark) over Geist (body, UI) and Geist Mono (figures,
+   eyebrows, sources), all served from Google Fonts.
+   Substitution note: no licensed brand font files were supplied. Swap these @imports for
+   local @font-face rules when real files arrive. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap");

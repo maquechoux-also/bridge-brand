@@ -1,0 +1,35 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--surface-page);color:var(--text-body);font-family:var(--font-sans);font-size:var(--size-body);line-height:var(--lh-body);font-weight:var(--fw-regular);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+/* h1 and h2 are serif; h3 and below are Geist. */
+h1,h2,h3,h4,h5,h6{margin:0;color:var(--text-primary);font-weight:var(--fw-medium);text-wrap:balance}
+h1{font-family:var(--font-serif);font-size:var(--size-h1);line-height:var(--lh-h1);letter-spacing:var(--ls-h1)}
+h2{font-family:var(--font-serif);font-size:var(--size-h2);line-height:var(--lh-h2);letter-spacing:var(--ls-h2)}
+h3{font-size:var(--size-h3);line-height:var(--lh-h3);letter-spacing:var(--ls-h3)}
+h4{font-size:var(--size-h4);line-height:var(--lh-h4);letter-spacing:var(--ls-h4)}
+p{margin:0 0 var(--space-5);max-width:var(--measure);text-wrap:pretty}
+a{color:var(--text-link);text-decoration:none;border-bottom:1px solid rgba(19,59,142,.32);transition:var(--motion-hover)}
+a:hover{color:var(--text-link-hover);border-bottom-color:var(--royal-700)}
+small{font-size:var(--size-body-sm)}
+code,kbd,samp{font-family:var(--font-mono);font-size:.92em}
+hr{border:0;border-top:1px solid var(--border-hairline);margin:var(--space-8) 0}
+:focus-visible{outline:2px solid var(--border-focus);outline-offset:2px;border-radius:var(--radius-xs)}
+::selection{background:var(--royal-200);color:var(--ink-900)}
+.br-eyebrow{font-family:var(--font-mono);font-size:var(--size-eyebrow);letter-spacing:var(--ls-eyebrow);text-transform:uppercase;color:var(--text-muted);font-weight:var(--fw-medium)}
+/* Display is serif at weight 500 — positive tracking, never tightened. */
+.br-display-1{font-family:var(--font-serif);font-size:var(--size-display-1);line-height:var(--lh-display-1);letter-spacing:var(--ls-display-1);font-weight:var(--fw-medium);color:var(--text-primary)}
+.br-display-2{font-family:var(--font-serif);font-size:var(--size-display-2);line-height:var(--lh-display-2);letter-spacing:var(--ls-display-2);font-weight:var(--fw-medium);color:var(--text-primary)}
+.br-display-3{font-family:var(--font-serif);font-size:var(--size-display-3);line-height:var(--lh-display-3);letter-spacing:var(--ls-display-3);font-weight:var(--fw-medium);color:var(--text-primary)}
+.br-lead{font-size:var(--size-body-lg);line-height:var(--lh-body-lg);color:var(--text-body);max-width:var(--measure)}
+.br-data{font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-feature-settings:var(--fvn-tabular)}
+.br-rule{height:1px;background:var(--border-hairline);border:0}
+/* The arch edge: an arcade cut OUT of the bottom edge of a sheet, panel or card. Bottom edge
+   only, once per surface, edge to edge. Add ~16px extra bottom padding so type never sits
+   inside an arch. Scale by overriding --arch-r and --arch-step together. */
+.br-arch{-webkit-mask-image:radial-gradient(circle at calc(var(--arch-step) / 2) 100%, transparent var(--arch-r), #000 calc(var(--arch-r) + .5px));mask-image:radial-gradient(circle at calc(var(--arch-step) / 2) 100%, transparent var(--arch-r), #000 calc(var(--arch-r) + .5px));-webkit-mask-size:var(--arch-step) 100%;mask-size:var(--arch-step) 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x}
+/* Gradient fields — one per view, never behind body copy, a table or a form. */
+.br-field-dawn{background:var(--field-dawn)}
+.br-field-meridian{background:var(--field-meridian)}
+.br-field-ember-dusk{background:var(--field-ember-dusk)}
+.br-field-deep{background:var(--field-deep)}
+.br-field-first-light{background:var(--field-first-light)}

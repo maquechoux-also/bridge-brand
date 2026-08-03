@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/colors.css">
+<link rel="stylesheet" href="../tokens/typography.css">
+<link rel="stylesheet" href="../tokens/spacing.css">
+<link rel="stylesheet" href="../tokens/elevation.css">
+<link rel="stylesheet" href="../tokens/motion.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="stylesheet" href="../tokens/styles.css">
+<script src="../tokens/_ds_bundle.js"></script>
+<style>
+body{margin:0;background:#E4DACE}
+a{color:var(--text-link);text-decoration:none;border-bottom:1px solid rgba(19,59,142,.32)}
+a:hover{color:var(--text-link-hover);border-bottom-color:var(--royal-700)}
+</style>
+</helmet>
+
+<div style="{{ cssVars }}">
+<div style="max-width:1120px;margin:0 auto;background:var(--paper-100);font-family:var(--font-sans);color:var(--text-body);padding-bottom:76px">
+
+<div style="position:relative;overflow:hidden;background:radial-gradient(circle 660px at 27% 52%, rgba(255,255,255,.06) 96%, rgba(255,255,255,0) 97%), radial-gradient(circle 560px at 26% 52%, rgba(4,10,22,.97) 0%, rgba(7,15,29,.84) 54%, rgba(10,20,37,.3) 82%, rgba(12,24,43,0) 100%), radial-gradient(126% 112% at 100% 0%, rgba(142,174,220,.62) 0%, rgba(108,140,190,.22) 26%, rgba(84,114,162,.04) 52%, rgba(76,104,144,0) 70%), linear-gradient(116deg, #0D1B31 0%, #162C4D 42%, #26436F 72%, #3B5D8D 100%);padding:80px 64px 96px;-webkit-mask-image:radial-gradient(circle at calc(var(--arch-step, 30px) / 2) 100%, transparent var(--arch-r, 11px), #000 calc(var(--arch-r, 11px) + 0.5px));mask-image:radial-gradient(circle at calc(var(--arch-step, 30px) / 2) 100%, transparent var(--arch-r, 11px), #000 calc(var(--arch-r, 11px) + 0.5px));-webkit-mask-size:var(--arch-step, 30px) 100%;mask-size:var(--arch-step, 30px) 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none">
+  <p style="margin:0 0 60px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(249,238,221,.62)">brand manual · rev. 07.2026 · concept 01 — the coin</p>
+  <span style="display:block;width:428px;height:97px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-lockup-horizontal.svg) left center/contain no-repeat;mask:url(../assets/bridge-lockup-horizontal.svg) left center/contain no-repeat"></span>
+  <p style="margin:60px 0 0;max-width:52ch;font-size:15px;line-height:1.62;color:rgba(249,238,221,.82)">The mark begins with two letter B's, one for Bridge, one for Benefits — turned to face each other. Set together, their bowls become arches and their stems become piers: the geometry of a structure built to carry weight.</p>
+</div>
+
+<div style="padding:64px 64px 0">
+  <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">01 · the mark</p>
+  <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;letter-spacing:.004em;color:var(--text-primary)">The Bridge Coin</h2>
+  <p style="margin:0 0 32px;max-width:66ch;font-size:15px;line-height:1.62">One vector, monoline, always circular. It ships as a single path — never re-drawn, never re-proportioned, never given a second colour inside the ring. It is normally one flat colour. The one expansion: where the coin stands alone as the bug it may be filled with a gradient — a field on a light ground, ember on a dark one — applied to the whole mark at once, never stroke by stroke.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px">
+    <div style="background:var(--ink-900);border-radius:8px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:18px">
+      <span style="display:block;width:74px;height:73px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:rgba(249,238,221,.6)">paper on ink</p>
+    </div>
+    <div style="background:var(--ink-900);border-radius:8px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:18px">
+      <span style="display:block;width:74px;height:73px;background:linear-gradient(212deg, #F7D2B2 0%, #EEA97C 38%, #E3753D 74%, #C95E2B 100%);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:rgba(249,238,221,.6)">ember gradient on ink</p>
+    </div>
+    <div style="background:var(--paper-100);border:1px solid var(--border-hairline);border-radius:8px;padding:25px;display:flex;flex-direction:column;align-items:center;gap:18px">
+      <span style="display:block;width:74px;height:73px;background:radial-gradient(circle at 88% 10%, rgba(212,178,126,.95) 0%, rgba(212,178,126,.45) 14%, rgba(212,178,126,0) 28%), linear-gradient(34deg, #14204A 0%, #1F3168 34%, #34479B 60%, #5A64C0 84%, #7079CE 100%);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--text-muted)">field fill on paper</p>
+    </div>
+    <div style="background:var(--royal-800);border-radius:8px;padding:26px;display:flex;flex-direction:column;align-items:center;gap:18px">
+      <span style="display:block;width:74px;height:73px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--paper-100)">paper on royal</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:28px">
+      <p style="margin:0 0 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">gradient fills · the bug only</p>
+      <p style="margin:0 0 9px;font-size:13.5px;line-height:1.55">A gradient may fill the coin only when the coin stands alone as the bug. On a light ground the fill is a gradient field — the same deep-to-lavender run with a brass touch entering one corner. Never on the horizontal or stacked lockup, and never on the wordmark.</p>
+      <p style="margin:0 0 9px;font-size:13.5px;line-height:1.55">On a solid dark ground the bug may instead take the ember gradient, light entering top-right and deepening across the ring. That is the one place ember touches the mark, and it counts as the view's single ember element.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">The gradient runs across the whole mark at once, corner to corner. It is never applied stroke by stroke, never reversed inside the ring, and never repeated within one view.</p>
+    </div>
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:28px">
+      <p style="margin:0 0 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">separated placement</p>
+      <div style="position:relative;height:214px;border-radius:5px;overflow:hidden;background:var(--ink-900);padding:22px" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.14);pointer-events:none">
+        <span style="display:block;width:58px;height:57px;background:linear-gradient(212deg, #F7D2B2 0%, #EEA97C 38%, #E3753D 74%, #C95E2B 100%);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+        <span style="display:block;position:absolute;left:22px;bottom:22px;width:172px;height:46px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-wordmark.svg) left center/contain no-repeat;mask:url(../assets/bridge-wordmark.svg) left center/contain no-repeat"></span>
+      </div>
+      <p style="margin:18px 0 0;font-size:13.5px;line-height:1.55">The bug may be lifted off the lockup and placed on its own — a corner, a spine, the head of a page — with the wordmark set elsewhere in the same view. When they are separated the wordmark carries no coin of its own: one mark per view, never two.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-bottom:14px">
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:28px">
+      <p style="margin:0 0 20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">clearspace</p>
+      <div style="display:inline-block;padding:34px;background:var(--paper-200);border:1px dashed var(--border-strong);border-radius:4px">
+        <span style="display:block;width:68px;height:67px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+      </div>
+      <p style="margin:20px 0 0;max-width:46ch;font-size:13.5px;line-height:1.55">Clearspace on all four sides equals half the coin's diameter. Nothing enters it — no type, no rule, no photograph edge, no arch.</p>
+    </div>
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:28px">
+      <p style="margin:0 0 20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">minimum sizes</p>
+      <div style="display:flex;align-items:flex-end;gap:26px;margin-bottom:20px">
+        <div style="text-align:center"><span style="display:block;width:48px;height:47px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span><p style="margin:8px 0 0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">48</p></div>
+        <div style="text-align:center"><span style="display:block;width:32px;height:32px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span><p style="margin:8px 0 0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">32</p></div>
+        <div style="text-align:center"><span style="display:block;width:24px;height:24px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span><p style="margin:8px 0 0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">24</p></div>
+      </div>
+      <p style="margin:0;max-width:44ch;font-size:13.5px;line-height:1.55">24px is the screen floor, 8mm in print. Below that the inner arches close up — favicon and embroidery need a simplified cut the current vector does not contain.</p>
+    </div>
+  </div>
+
+  <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:28px;margin-bottom:14px">
+    <p style="margin:0 0 24px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">the three approved lockups</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px">
+      <div>
+        <div style="display:flex;align-items:center;min-height:72px">
+          <span style="display:block;width:100%;height:44px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-lockup-horizontal.svg) left center/contain no-repeat;mask:url(../assets/bridge-lockup-horizontal.svg) left center/contain no-repeat"></span>
+        </div>
+        <p style="margin:16px 0 0;font-size:13.5px;line-height:1.55">Horizontal. The default: nav bars, letterhead, decks, signatures.</p>
+      </div>
+      <div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:13px;min-height:72px">
+          <span style="display:block;width:42px;height:41px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+          <span style="display:block;width:131px;height:35px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-wordmark.svg) center/contain no-repeat;mask:url(../assets/bridge-wordmark.svg) center/contain no-repeat"></span>
+        </div>
+        <p style="margin:16px 0 0;font-size:13.5px;line-height:1.55">Stacked. Covers, cards, square formats — anything centred.</p>
+      </div>
+      <div>
+        <div style="display:flex;align-items:center;min-height:72px">
+          <span style="display:block;width:56px;height:55px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+        </div>
+        <p style="margin:16px 0 0;font-size:13.5px;line-height:1.55">Coin alone. Only where the name is already set nearby — app icon, apparel, seals.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:28px">
+    <p style="margin:0 0 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-ember)">misuse</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:11px 40px">
+      <p style="margin:0;font-size:13.5px;line-height:1.55">No stretching, rotating or re-weighting the strokes.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">No second colour inside the ring, and no drop shadow.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">No coin on a photograph without a solid plate behind it.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">No swapping the serif and the sans between BRIDGE and BENEFITS.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">No enclosing the coin in a second circle, square or tile.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">No Title Case or lowercase wordmark — BRIDGE is always caps.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">No gradient fill on a lockup — gradients belong to the bug alone.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">No coin beside a separated wordmark, and no ember gradient on a light ground.</p>
+    </div>
+  </div>
+</div>
+
+<div style="padding:64px 64px 0">
+  <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">02 · colour</p>
+  <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;letter-spacing:.004em;color:var(--text-primary)">Royal leads, navy is the floor, one ember per view</h2>
+  <p style="margin:0 0 32px;max-width:66ch;font-size:15px;line-height:1.62">Seven colours, sampled from the manual's palette bar. Royal is the brand and the primary action; navy carries text and every dark surface; paper and blush are the two light grounds; ember is emphasis and appears once per view or not at all. Clay and navy-as-primary are retired.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px">
+    <div style="border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden;background:var(--paper-000)">
+      <div style="height:92px;background:var(--royal-500)"></div>
+      <div style="padding:14px 16px 16px">
+        <p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text-primary)">#5A64C0</p>
+        <p style="margin:4px 0 7px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">--royal-500</p>
+        <p style="margin:0;font-size:13px;line-height:1.5">Cobalt. Brand fields, arc bands, large brand surfaces.</p>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden;background:var(--paper-000)">
+      <div style="height:92px;background:var(--royal-800)"></div>
+      <div style="padding:14px 16px 16px">
+        <p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text-primary)">#1F3168</p>
+        <p style="margin:4px 0 7px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">--royal-800</p>
+        <p style="margin:0;font-size:13px;line-height:1.5">Royal. Primary buttons, links, accent type. The brand colour.</p>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden;background:var(--paper-000)">
+      <div style="height:92px;background:var(--ink-800)"></div>
+      <div style="padding:14px 16px 16px">
+        <p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text-primary)">#13223B</p>
+        <p style="margin:4px 0 7px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">--ink-800</p>
+        <p style="margin:0;font-size:13px;line-height:1.5">Navy. Dark panels, portal sidebar, printed covers.</p>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden;background:var(--paper-000)">
+      <div style="height:92px;background:var(--ink-900)"></div>
+      <div style="padding:14px 16px 16px">
+        <p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text-primary)">#131C2D</p>
+        <p style="margin:4px 0 7px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">--ink-900</p>
+        <p style="margin:0;font-size:13px;line-height:1.5">Ink. All primary text, and the deepest surface.</p>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div style="border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden;background:var(--paper-000)">
+      <div style="height:92px;background:var(--paper-100);border-bottom:1px solid var(--border-hairline)"></div>
+      <div style="padding:14px 16px 16px">
+        <p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text-primary)">#F9EEDD</p>
+        <p style="margin:4px 0 7px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">--paper-100</p>
+        <p style="margin:0;font-size:13px;line-height:1.5">Paper. The default page. Warm, so Bridge reads as a document.</p>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden;background:var(--paper-000)">
+      <div style="height:92px;background:var(--paper-300)"></div>
+      <div style="padding:14px 16px 16px">
+        <p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text-primary)">#F1DCCB</p>
+        <p style="margin:4px 0 7px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">--paper-300</p>
+        <p style="margin:0;font-size:13px;line-height:1.5">Blush. The quiet second ground; the outermost cool arc band.</p>
+      </div>
+    </div>
+    <div style="border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden;background:var(--paper-000)">
+      <div style="height:92px;background:var(--ember-500)"></div>
+      <div style="padding:14px 16px 16px">
+        <p style="margin:0;font-family:var(--font-mono);font-size:13px;color:var(--text-primary)">#E3753D</p>
+        <p style="margin:4px 0 7px;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">--ember-500</p>
+        <p style="margin:0;font-size:13px;line-height:1.5">Ember. One element per view — a CTA or a figure, never both.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:64px 64px 0">
+  <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">03 · surfaces</p>
+  <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;letter-spacing:.004em;color:var(--text-primary)">Four approved pairings, and the two that fail</h2>
+  <p style="margin:0 0 32px;max-width:66ch;font-size:15px;line-height:1.62">Maximum two background colours per page or deck. Each combination is stated with its measured contrast ratio — a compliance brand does not ship type nobody can read.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px">
+    <div style="background:var(--paper-100);border:1px solid var(--border-hairline);border-radius:8px;padding:28px">
+      <p style="margin:0 0 6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">pairing 01 · the document</p>
+      <p style="margin:0 0 6px;font-family:var(--font-serif);font-size:25px;font-weight:500;color:var(--ink-900)">Ink on paper</p>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--graphite-700)">Body copy in graphite, actions in royal. The default for every page, table and document.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:var(--status-verified-bg);color:var(--status-verified-fg)">ink 15.9:1</span>
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:var(--status-verified-bg);color:var(--status-verified-fg)">graphite 10.8:1</span>
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:var(--status-verified-bg);color:var(--status-verified-fg)">royal 9.8:1</span>
+      </div>
+    </div>
+    <div style="background:var(--ink-900);border-radius:8px;padding:28px">
+      <p style="margin:0 0 6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(249,238,221,.55)">pairing 02 · the statement</p>
+      <p style="margin:0 0 6px;font-family:var(--font-serif);font-size:25px;font-weight:500;color:var(--paper-100)">Paper on ink</p>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--ink-300)">Section statements and the portal sidebar. Ember is the only accent permitted here.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:rgba(249,238,221,.12);color:var(--paper-100)">paper 15.9:1</span>
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:rgba(249,238,221,.12);color:var(--ink-300)">ink-300 6.5:1</span>
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:rgba(227,117,61,.18);color:var(--ember-400)">ember 5.5:1</span>
+      </div>
+    </div>
+    <div style="background:var(--royal-800);border-radius:8px;padding:28px">
+      <p style="margin:0 0 6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(249,238,221,.6)">pairing 03 · the brand moment</p>
+      <p style="margin:0 0 6px;font-family:var(--font-serif);font-size:25px;font-weight:500;color:var(--paper-100)">Paper on royal</p>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:rgba(249,238,221,.8)">Covers, hero fields, the arc origin. Actions invert to a paper fill with ink type.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:rgba(249,238,221,.14);color:var(--paper-100)">paper 9.8:1</span>
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:rgba(249,238,221,.14);color:var(--paper-300)">blush 8.3:1</span>
+      </div>
+    </div>
+    <div style="background:var(--paper-300);border-radius:8px;padding:28px">
+      <p style="margin:0 0 6px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">pairing 04 · the quiet second ground</p>
+      <p style="margin:0 0 6px;font-family:var(--font-serif);font-size:25px;font-weight:500;color:var(--ink-900)">Ink on blush</p>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:var(--graphite-700)">Alternating sections, pull-quotes, stationery. Never adjacent to paper without a rule between them.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:var(--status-verified-bg);color:var(--status-verified-fg)">ink 13.5:1</span>
+        <span style="font-family:var(--font-mono);font-size:11px;padding:4px 8px;border-radius:3px;background:var(--status-verified-bg);color:var(--status-verified-fg)">royal 8.3:1</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+    <div style="background:var(--ember-500);border-radius:8px;padding:26px">
+      <p style="margin:0 0 8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-900)">fails · do not ship</p>
+      <p style="margin:0 0 10px;font-size:20px;font-family:var(--font-serif);font-weight:500;color:rgba(249,238,221,.95)">Paper on ember — 2.9:1</p>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:var(--ink-900)">Cream type on ember is illegible and it is the single most common misuse. Ember always takes ink type (5.5:1). For orange type on a light ground, use ember-700 (4.7:1).</p>
+    </div>
+    <div style="background:var(--ink-900);border-radius:8px;padding:26px">
+      <p style="margin:0 0 8px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember-400)">fails · large text only</p>
+      <p style="margin:0 0 10px;font-size:20px;font-family:var(--font-serif);font-weight:500;color:var(--royal-500)">Cobalt on ink — 3.1:1</p>
+      <p style="margin:0;font-size:14px;line-height:1.6;color:var(--ink-300)">Royal on navy is a brand-on-brand pairing that only clears AA at 24px and above. Never body copy, never a label, never a link.</p>
+    </div>
+  </div>
+</div>
+
+<div style="padding:64px 64px 0">
+  <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">04 · type</p>
+  <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;letter-spacing:.004em;color:var(--text-primary)">Cormorant Garamond over Geist</h2>
+  <p style="margin:0 0 32px;max-width:66ch;font-size:15px;line-height:1.62">The serif carries the wordmark, hero statements and section openers — set at weight 500 with positive tracking, because a high-contrast serif wants air, not tightening. Geist carries every heading below h2, all body copy and all UI. Geist Mono stays the brand's tell: every eyebrow, every figure, every source line. Substitution flagged: no licensed font files were supplied.</p>
+
+  <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:32px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:64px;line-height:1.04;color:var(--text-primary)">Funded by tax you already pay</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;white-space:nowrap;color:var(--text-muted)">display-1 · 76/1.04 · −.005em</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;color:var(--text-primary)">What your CPA will ask</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;white-space:nowrap;color:var(--text-muted)">h1 serif · 34/1.18 · +.004em</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;font-family:var(--font-sans);font-weight:500;font-size:19px;line-height:1.3;color:var(--text-primary)">Substantiation workflow, step by step</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;white-space:nowrap;color:var(--text-muted)">h3 geist · 19/1.3 · −.01em</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:22px 0;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;max-width:60ch;font-size:15px;line-height:1.62;color:var(--text-body)">Body copy sits at 15px on a 66-character measure. Plain, declarative, unhurried — the reader has been lied to by this category before, so we sound like a memo from someone competent.</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;white-space:nowrap;color:var(--text-muted)">body geist · 15/1.62</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding-top:22px">
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">substantiated figures · irc §125 · cca 202323006</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;white-space:nowrap;color:var(--text-muted)">eyebrow mono · 11 · +.14em</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+    <div style="background:var(--ink-900);border-radius:8px;padding:32px">
+      <p style="margin:0 0 22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(249,238,221,.55)">the wordmark lockup</p>
+      <span style="display:block;width:100%;max-width:326px;height:87px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-wordmark.svg) left center/contain no-repeat;mask:url(../assets/bridge-wordmark.svg) left center/contain no-repeat"></span>
+      <p style="margin:26px 0 0;font-family:var(--font-mono);font-size:11.5px;line-height:1.7;color:var(--ink-300)">BRIDGE — serif, weight 500, +.16em<br>BENEFITS — sans, weight 400, +.34em<br>optical alignment: BENEFITS spans the BRIDGE width</p>
+    </div>
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:32px">
+      <p style="margin:0 0 22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">figures are always mono, always tabular</p>
+      <div style="display:flex;gap:36px;align-items:flex-start">
+        <div>
+          <p style="margin:0;font-family:var(--font-mono);font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--text-primary);font-variant-numeric:tabular-nums">$681</p>
+          <p style="margin:6px 0 0;font-size:12.5px;line-height:1.5;max-width:20ch;color:var(--text-muted)">Net employer FICA saving, per enrolled employee, per year.</p>
+        </div>
+        <div>
+          <p style="margin:0;font-family:var(--font-mono);font-size:34px;font-weight:500;letter-spacing:-.02em;color:var(--text-ember);font-variant-numeric:tabular-nums">4%</p>
+          <p style="margin:6px 0 0;font-size:12.5px;line-height:1.5;max-width:20ch;color:var(--text-muted)">Average increase in employee take-home pay.</p>
+        </div>
+      </div>
+      <p style="margin:24px 0 0;font-size:13px;line-height:1.55">No figure ships without the method beside it. The dollar equivalent of the 4% remains forbidden.</p>
+    </div>
+  </div>
+</div>
+
+<div style="padding:64px 64px 0">
+  <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">05 · gradient fields</p>
+  <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;letter-spacing:.004em;color:var(--text-primary)">Deep grounds, lit from one corner</h2>
+  <p style="margin:0 0 32px;max-width:66ch;font-size:15px;line-height:1.62">A gradient field is a deep base with soft blooms entering from a corner — light falling across a dark surface, not a band chart. This is the one approved gradient treatment in the system; everything else stays flat. Five named fields, and the blooms are what expand the palette beyond the seven flat swatches. Bloom roundness, palette and variation are tweakable — round blooms are the on-brand default, since the coin is a circle.<br><br>Revision 2 changed two things. Every bloom now falls off through four alpha stops instead of two, so its edge dissolves rather than ends, and a coarse monochrome grain sits over the whole field — screened on dark grounds, multiplied at half strength on light ones. The grain does the work photography is not allowed to do here: it gives the surface a tooth, and it kills the banding that large soft gradients always show on cheap displays. Grain is permitted on a field and nowhere else — not on paper, not on a card, not behind type.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px">
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:180px;position:relative;background:var(--f1, radial-gradient(120% 92% at 88% 2%, rgba(232,200,154,.92) 0%, rgba(232,200,154,0) 44%), radial-gradient(105% 85% at 72% 20%, rgba(120,150,220,.5) 0%, rgba(120,150,220,0) 58%), linear-gradient(132deg, #0E1A38 0%, #16264F 36%, #22397A 68%, #2E4E9E 100%));display:flex;align-items:flex-end;padding:20px" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"><span style="display:block;width:38px;height:37px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span></div>
+      <div style="padding:14px 2px 0">
+        <p style="margin:0 0 4px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">dawn · the default</p>
+        <p style="margin:0 0 6px;font-size:13px;line-height:1.5">Navy base with a gold bloom top-right. Covers, hero fields, the title slide.</p>
+        <p style="margin:0;font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--text-muted)">#101E38 → #3E67A0 base · gold #E8C89A bloom</p>
+      </div>
+    </div>
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:180px;position:relative;background:var(--f2, radial-gradient(92% 82% at 97% 48%, rgba(247,227,218,.72) 0%, rgba(247,227,218,0) 56%), radial-gradient(120% 100% at 16% 92%, rgba(19,28,45,.92) 0%, rgba(19,28,45,0) 62%), linear-gradient(118deg, #1F3168 0%, #5A64C0 100%));display:flex;align-items:flex-end;padding:20px" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"><span style="display:block;width:38px;height:37px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span></div>
+      <div style="padding:14px 2px 0">
+        <p style="margin:0 0 4px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">meridian</p>
+        <p style="margin:0 0 6px;font-size:13px;line-height:1.5">Royal to lavender cobalt, lit from the right, weighted dark at bottom-left. Section headers.</p>
+        <p style="margin:0;font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--text-muted)">#1E2F6B → #5F69CB base · blush bloom right</p>
+      </div>
+    </div>
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:180px;position:relative;background:var(--f3, radial-gradient(84% 72% at 6% 98%, rgba(227,117,61,.8) 0%, rgba(227,117,61,0) 54%), radial-gradient(112% 92% at 62% 26%, rgba(43,90,192,.52) 0%, rgba(43,90,192,0) 62%), linear-gradient(162deg, #131C2D 0%, #13223B 52%, #1B4AA8 100%));display:flex;align-items:flex-start;justify-content:flex-end;padding:20px" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"><span style="display:block;width:38px;height:37px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span></div>
+      <div style="padding:14px 2px 0">
+        <p style="margin:0 0 4px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">ember dusk</p>
+        <p style="margin:0 0 6px;font-size:13px;line-height:1.5">The one field carrying ember. Closing sections and back covers, once per document.</p>
+        <p style="margin:0;font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--text-muted)">#111A2B → #2F4694 base · ember bloom bottom-left</p>
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:14px">
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:180px;position:relative;background:var(--f4, radial-gradient(112% 90% at 80% 6%, rgba(63,103,182,.72) 0%, rgba(63,103,182,0) 60%), linear-gradient(148deg, #0A1220 0%, #13223B 50%, #0F2E6E 100%));display:flex;align-items:flex-end;padding:20px" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"><span style="display:block;width:38px;height:37px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span></div>
+      <div style="padding:14px 2px 0">
+        <p style="margin:0 0 4px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">deep · the workhorse</p>
+        <p style="margin:0 0 6px;font-size:13px;line-height:1.5">No warm light. Where type density is high and the field must stay quiet.</p>
+        <p style="margin:0;font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--text-muted)">#080F1C → #22367A base · lavender cobalt bloom top-right</p>
+      </div>
+    </div>
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:180px;position:relative;background:var(--f5, radial-gradient(92% 82% at 84% 10%, rgba(63,103,182,.22) 0%, rgba(63,103,182,0) 62%), radial-gradient(72% 62% at 10% 94%, rgba(247,227,218,.95) 0%, rgba(247,227,218,0) 62%), linear-gradient(140deg, #F9EEDD 0%, #F1DCCB 100%));display:flex;align-items:flex-end;padding:20px" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:multiply;opacity:var(--grain-op-light,.09);pointer-events:none"><span style="display:block;width:38px;height:37px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span></div>
+      <div style="padding:14px 2px 0">
+        <p style="margin:0 0 4px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">first light</p>
+        <p style="margin:0 0 6px;font-size:13px;line-height:1.5">The light-ground field. Paper sections that need warmth without going dark.</p>
+        <p style="margin:0;font-family:var(--font-mono);font-size:11px;line-height:1.6;color:var(--text-muted)">#FCF3E4 → #EFD7C0 base · cobalt + blush blooms</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:26px">
+      <p style="margin:0 0 14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--status-verified-fg)">approved</p>
+      <p style="margin:0 0 9px;font-size:13.5px;line-height:1.55">On a core field: one bloom, two at most, each fading fully to transparent — no visible edge, no second focal point. On a secondary field: one light source and two blooms of the hue's own neighbours, and no ink weight — deepen the whole field, not a corner, when it must carry type.</p>
+      <p style="margin:0 0 9px;font-size:13.5px;line-height:1.55">The bloom enters from a corner or an edge, never the centre, and the opposite corner stays the darkest point.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">Warm gold and blush blooms are palette extensions and exist only inside a field — never as a flat fill, a button or a type colour.</p>
+    </div>
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:26px">
+      <p style="margin:0 0 14px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-ember)">never</p>
+      <p style="margin:0 0 9px;font-size:13.5px;line-height:1.55">Never behind body copy, a table or a form — a field carries a lockup, a statement, or nothing.</p>
+      <p style="margin:0 0 9px;font-size:13.5px;line-height:1.55">Never concentric bands and never a rainbow. A secondary field may carry its two adjacent hues and nothing further round the wheel.</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">Never on a card, button, badge or dialog, and never two fields in one view.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:56px">
+    <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">05b · secondary blooms</p>
+    <h3 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:26px;line-height:1.22;letter-spacing:.004em;color:var(--text-primary)">Six more lights, and no more flat colours</h3>
+    <p style="margin:0 0 28px;max-width:66ch;font-size:15px;line-height:1.62">The seven flat colours are closed. This extends the bloom set only: six hues that exist only inside a gradient field. Each one grounds its own field — the hue carries most of the frame, lit from one side, and carrying its two neighbours on the colour wheel — verdigris holds a little harbour and a little lime — so the surface varies without ever reading as a second colour. None is a fill, a button, a badge, a border, a type colour or a chart series. Each is derived from something already in the system — the filed teal, cobalt, blush, gold — moved far enough to be its own light and no further. One secondary per field, and never in the same field as ember.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:150px;position:relative;background:radial-gradient(calc(130% * var(--br-w,1)) calc(114% * var(--br-h,1)) at 16% 6%, hsla(163,58%,90%,.6) 0%, hsla(163,54%,78%,.42) 26%, hsla(163,58%,66%,.23) 48%, hsla(163,58%,66%,.09) 70%, hsla(163,58%,66%,0) 90%), radial-gradient(calc(78% * var(--br-w,1)) calc(66% * var(--br-h,1)) at 92% 34%, hsla(131,60%,54%,0.55) 0%, hsla(131,56%,50%,0.231) 38%, hsla(131,46%,46%,0) 70%), radial-gradient(calc(64% * var(--br-w,1)) calc(54% * var(--br-h,1)) at 40% 96%, hsla(193,62%,60%,0.5) 0%, hsla(193,56%,54%,0.2) 40%, hsla(193,46%,50%,0) 72%), linear-gradient(152deg, hsla(159,54%,62%,1) 0%, hsla(163,56%,52%,1) 38%, hsla(171,60%,40%,1) 74%, hsla(175,62%,32%,1) 100%)" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"></div>
+      <div style="padding:14px 2px 0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 5px">
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">verdigris</p>
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">#3E9E82</p>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.5">From the filed-teal status. The calm secondary — evidence and substantiation surfaces, where the tone is "already reviewed".</p>
+      </div>
+    </div>
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:150px;position:relative;background:radial-gradient(calc(130% * var(--br-w,1)) calc(114% * var(--br-h,1)) at 90% 10%, hsla(199,82%,90%,.6) 0%, hsla(199,78%,78%,.42) 26%, hsla(199,82%,66%,.23) 48%, hsla(199,82%,66%,.09) 70%, hsla(199,82%,66%,0) 90%), radial-gradient(calc(78% * var(--br-w,1)) calc(66% * var(--br-h,1)) at 14% 44%, hsla(225,84%,54%,0.52) 0%, hsla(225,80%,50%,0.2184) 38%, hsla(225,70%,46%,0) 70%), radial-gradient(calc(64% * var(--br-w,1)) calc(54% * var(--br-h,1)) at 62% 100%, hsla(169,86%,60%,0.5) 0%, hsla(169,80%,54%,0.2) 40%, hsla(169,70%,50%,0) 72%), linear-gradient(166deg, hsla(195,78%,62%,1) 0%, hsla(199,80%,52%,1) 38%, hsla(207,84%,40%,1) 74%, hsla(211,86%,32%,1) 100%)" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"></div>
+      <div style="padding:14px 2px 0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 5px">
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">harbour</p>
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">#1F86B4</p>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.5">Cobalt taken cooler and wetter. Reads as infrastructure. Data-heavy section headers, the reports cover.</p>
+      </div>
+    </div>
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:150px;position:relative;background:radial-gradient(calc(130% * var(--br-w,1)) calc(114% * var(--br-h,1)) at 10% 88%, hsla(261,70%,90%,.6) 0%, hsla(261,66%,78%,.42) 26%, hsla(261,70%,66%,.23) 48%, hsla(261,70%,66%,.09) 70%, hsla(261,70%,66%,0) 90%), radial-gradient(calc(78% * var(--br-w,1)) calc(66% * var(--br-h,1)) at 86% 22%, hsla(291,72%,54%,0.5) 0%, hsla(291,68%,50%,0.21) 38%, hsla(291,58%,46%,0) 70%), radial-gradient(calc(64% * var(--br-w,1)) calc(54% * var(--br-h,1)) at 34% 8%, hsla(227,74%,60%,0.55) 0%, hsla(227,68%,54%,0.22000000000000003) 40%, hsla(227,58%,50%,0) 72%), linear-gradient(138deg, hsla(257,66%,62%,1) 0%, hsla(261,68%,52%,1) 38%, hsla(269,72%,40%,1) 74%, hsla(273,74%,32%,1) 100%)" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"></div>
+      <div style="padding:14px 2px 0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 5px">
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">iris</p>
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">#7A4FD0</p>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.5">Royal pushed off-axis. The one secondary that can share a field with the cool bloom without muddying it.</p>
+      </div>
+    </div>
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:150px;position:relative;background:radial-gradient(calc(130% * var(--br-w,1)) calc(114% * var(--br-h,1)) at 86% 4%, hsla(37,82%,90%,.6) 0%, hsla(37,78%,78%,.42) 26%, hsla(37,82%,66%,.23) 48%, hsla(37,82%,66%,.09) 70%, hsla(37,82%,66%,0) 90%), radial-gradient(calc(78% * var(--br-w,1)) calc(66% * var(--br-h,1)) at 8% 92%, hsla(11,84%,54%,0.58) 0%, hsla(11,80%,50%,0.24359999999999998) 38%, hsla(11,70%,46%,0) 70%), radial-gradient(calc(64% * var(--br-w,1)) calc(54% * var(--br-h,1)) at 54% 46%, hsla(57,86%,60%,0.42) 0%, hsla(57,80%,54%,0.168) 40%, hsla(57,70%,50%,0) 72%), linear-gradient(158deg, hsla(33,78%,62%,1) 0%, hsla(37,80%,52%,1) 38%, hsla(45,84%,40%,1) 74%, hsla(49,86%,32%,1) 100%)" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"></div>
+      <div style="padding:14px 2px 0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 5px">
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">brass</p>
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">#D79A2B</p>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.5">Gold with the sugar taken out. Where gold reads decorative, brass reads struck — seals, certificates, the audit file.</p>
+      </div>
+    </div>
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:150px;position:relative;background:radial-gradient(calc(130% * var(--br-w,1)) calc(114% * var(--br-h,1)) at 18% 10%, hsla(17,74%,94%,.6) 0%, hsla(17,70%,83%,.42) 26%, hsla(17,74%,71%,.23) 48%, hsla(17,74%,71%,.09) 70%, hsla(17,74%,71%,0) 90%), radial-gradient(calc(78% * var(--br-w,1)) calc(66% * var(--br-h,1)) at 88% 62%, hsla(41,68%,64%,0.46) 0%, hsla(41,64%,60%,0.1932) 38%, hsla(41,62%,46%,0) 70%), radial-gradient(calc(64% * var(--br-w,1)) calc(54% * var(--br-h,1)) at 44% 100%, hsla(357,70%,70%,0.48) 0%, hsla(357,64%,64%,0.192) 40%, hsla(357,62%,50%,0) 72%), linear-gradient(146deg, hsla(13,62%,72%,1) 0%, hsla(17,64%,62%,1) 38%, hsla(25,68%,50%,1) 74%, hsla(29,70%,42%,1) 100%)" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"></div>
+      <div style="padding:14px 2px 0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 5px">
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">clay rose</p>
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">#E88C72</p>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.5">Blush carried up to bloom strength. The warm secondary for employee-facing surfaces; it never competes with ember.</p>
+      </div>
+    </div>
+    <div style="border-radius:8px;overflow:hidden">
+      <div style="height:150px;position:relative;background:radial-gradient(calc(130% * var(--br-w,1)) calc(114% * var(--br-h,1)) at 92% 86%, hsla(216,64%,94%,.6) 0%, hsla(216,60%,87%,.42) 26%, hsla(216,64%,75%,.23) 48%, hsla(216,64%,75%,.09) 70%, hsla(216,64%,75%,0) 90%), radial-gradient(calc(78% * var(--br-w,1)) calc(66% * var(--br-h,1)) at 12% 26%, hsla(190,56%,72%,0.42) 0%, hsla(190,52%,68%,0.17639999999999997) 38%, hsla(190,52%,46%,0) 70%), radial-gradient(calc(64% * var(--br-w,1)) calc(54% * var(--br-h,1)) at 62% 6%, hsla(240,58%,78%,0.4) 0%, hsla(240,52%,72%,0.16000000000000003) 40%, hsla(240,52%,50%,0) 72%), linear-gradient(170deg, hsla(212,50%,80%,1) 0%, hsla(216,52%,70%,1) 38%, hsla(224,56%,58%,1) 74%, hsla(228,58%,50%,1) 100%)" style-after="content:'';position:absolute;inset:0;background-image:var(--grain-src);background-size:var(--grain-scale,290px);mix-blend-mode:screen;opacity:var(--grain-op,.18);pointer-events:none"></div>
+      <div style="padding:14px 2px 0">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 5px">
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">slate mist</p>
+          <p style="margin:0;font-family:var(--font-mono);font-size:11px;color:var(--text-muted)">#8FB0E8</p>
+        </div>
+        <p style="margin:0;font-size:13px;line-height:1.5">Cobalt at a distance, almost weather. Where a field must hold long display type without the light pulling focus.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:64px 64px 0">
+  <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">06 · the arch edge</p>
+  <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;letter-spacing:.004em;color:var(--text-primary)">An arcade knocked out of the bottom of the sheet</h2>
+  <p style="margin:0 0 32px;max-width:66ch;font-size:15px;line-height:1.62">Semicircles are cut <em>out</em> of the bottom edge, the way a postage stamp is perforated — what remains between them reads as piers, and the run of them reads as a bridge crossing the foot of the page. It is a die-cut, not a decoration: it belongs to the edge of a sheet, panel or card, and never floats inside a layout. Once per surface, bottom edge only.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+    <div>
+      <div style="background:var(--ink-900);border-radius:8px 8px 0 0;padding:26px 26px 40px;-webkit-mask-image:radial-gradient(circle at calc(var(--arch-step, 30px) / 2) 100%, transparent var(--arch-r, 11px), #000 calc(var(--arch-r, 11px) + 0.5px));mask-image:radial-gradient(circle at calc(var(--arch-step, 30px) / 2) 100%, transparent var(--arch-r, 11px), #000 calc(var(--arch-r, 11px) + 0.5px));-webkit-mask-size:var(--arch-step, 30px) 100%;mask-size:var(--arch-step, 30px) 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x">
+        <div style="display:flex;justify-content:flex-end;margin-bottom:34px">
+          <span style="display:block;width:36px;height:35px;background:linear-gradient(212deg, #F7D2B2 0%, #EEA97C 38%, #E3753D 74%, #C95E2B 100%);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span>
+        </div>
+        <span style="display:block;width:128px;height:34px;background:var(--paper-100);-webkit-mask:url(../assets/bridge-wordmark.svg) left center/contain no-repeat;mask:url(../assets/bridge-wordmark.svg) left center/contain no-repeat"></span>
+      </div>
+      <p style="margin:16px 0 0;font-size:13.5px;line-height:1.55">On ink: the card back, deck covers, the foot of a dark section.</p>
+    </div>
+    <div>
+      <div style="background:var(--paper-300);border-radius:8px 8px 0 0;padding:26px 26px 40px;-webkit-mask-image:radial-gradient(circle at calc(var(--arch-step, 30px) / 2) 100%, transparent var(--arch-r, 11px), #000 calc(var(--arch-r, 11px) + 0.5px));mask-image:radial-gradient(circle at calc(var(--arch-step, 30px) / 2) 100%, transparent var(--arch-r, 11px), #000 calc(var(--arch-r, 11px) + 0.5px));-webkit-mask-size:var(--arch-step, 30px) 100%;mask-size:var(--arch-step, 30px) 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x">
+        <span style="display:block;width:112px;height:26px;background:var(--ink-900);-webkit-mask:url(../assets/bridge-lockup-horizontal.svg) left center/contain no-repeat;mask:url(../assets/bridge-lockup-horizontal.svg) left center/contain no-repeat"></span>
+        <p style="margin:22px 0 3px;font-size:14px;font-weight:500;color:var(--ink-900)">Payton Rolls</p>
+        <p style="margin:0 0 14px;font-size:12.5px;color:var(--graphite-700)">Director of Employer Partnerships</p>
+        <p style="margin:0;font-family:var(--font-mono);font-size:11.5px;line-height:1.6;color:var(--graphite-700)">p.rolls@bridgebenefits.com<br>(225) 555-0147</p>
+      </div>
+      <p style="margin:16px 0 0;font-size:13.5px;line-height:1.55">On blush: the card front, letterhead, one-page leave-behinds.</p>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:24px">
+      <p style="margin:0 0 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">geometry</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">A flat pier separates every arch — the semicircles never touch, or the piers come to a point and the run reads as teeth. Default: 11px radius with an 8px gap, giving a 30px pitch. Scale all three together with the sheet.</p>
+    </div>
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:24px">
+      <p style="margin:0 0 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">placement</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">The run is continuous, edge to edge, never inset and never partial. Add 16px of extra bottom padding so type never sits inside an arch.</p>
+    </div>
+    <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:24px">
+      <p style="margin:0 0 12px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-ember)">never</p>
+      <p style="margin:0;font-size:13.5px;line-height:1.55">Never on the top or sides. Never on a button, input, table or dialog. Never combined with a rounded bottom corner.</p>
+    </div>
+  </div>
+</div>
+
+<div style="padding:64px 64px 0">
+  <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">07 · iconography</p>
+  <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;letter-spacing:.004em;color:var(--text-primary)">Three brand markers, and plain glyphs everywhere else</h2>
+  <p style="margin:0 0 32px;max-width:66ch;font-size:15px;line-height:1.62">Two registers, and they do not mix. Substantiation, census and the bridge are custom art built on the coin's own construction — section markers, one per section, 48px and up. Everything inline stays a bare Lucide glyph at 14–18px inheriting text colour. Nothing sits between the two.</p>
+
+  <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:32px;margin-bottom:14px">
+    <p style="margin:0 0 26px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">the three brand markers · custom art · 88px and above</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;align-items:start">
+      <div>
+        <span style="display:block;width:88px;height:88px;flex:none;background:var(--ink-900);-webkit-mask:url(../assets/icon-substantiation.svg) center/contain no-repeat;mask:url(../assets/icon-substantiation.svg) center/contain no-repeat"></span>
+        <p style="margin:20px 0 5px;font-size:15px;font-weight:500;color:var(--text-primary)">Substantiation</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.55">The shield and check. Heads the audit-defence section, and appears anywhere a documented encounter is claimed.</p>
+      </div>
+      <div>
+        <span style="display:block;width:88px;height:88px;flex:none;background:var(--ink-900);-webkit-mask:url(../assets/icon-census.svg) center/contain no-repeat;mask:url(../assets/icon-census.svg) center/contain no-repeat"></span>
+        <p style="margin:20px 0 5px;font-size:15px;font-weight:500;color:var(--text-primary)">Census</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.55">The people. Rides the primary CTA, where the employee is addressed personally — they are the gear that turns the crank.</p>
+      </div>
+      <div>
+        <span style="display:block;width:88px;height:88px;flex:none;background:var(--ink-900);-webkit-mask:url(../assets/icon-bridge.svg) center/contain no-repeat;mask:url(../assets/icon-bridge.svg) center/contain no-repeat"></span>
+        <p style="margin:20px 0 5px;font-size:15px;font-weight:500;color:var(--text-primary)">The bridge</p>
+        <p style="margin:0;font-size:13.5px;line-height:1.55">The mechanism itself — what bridges the gap between health and wellness and financial benefit.</p>
+      </div>
+    </div>
+    <p style="margin:30px 0 0;padding-top:22px;border-top:1px solid var(--border-hairline);max-width:78ch;font-size:13.5px;line-height:1.6;color:var(--text-body)">All three share the coin's construction — same ring, same stroke weight, same square artboard — so a marker and the mark sit on one baseline with no adjustment. They are section markers, not inline icons: never below 48px, never inside a filled tile, never re-coloured stroke by stroke.</p>
+  </div>
+
+  <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:32px;margin-bottom:14px">
+    <p style="margin:0 0 24px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">markers on the four grounds</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+      <div style="background:var(--paper-100);border:1px solid var(--border-hairline);border-radius:8px;padding:24px;display:flex;justify-content:center"><span style="display:block;width:64px;height:64px;flex:none;background:var(--ink-900);-webkit-mask:url(../assets/icon-substantiation.svg) center/contain no-repeat;mask:url(../assets/icon-substantiation.svg) center/contain no-repeat"></span></div>
+      <div style="background:var(--ink-900);border-radius:8px;padding:24px;display:flex;justify-content:center"><span style="display:block;width:64px;height:64px;flex:none;background:var(--paper-100);-webkit-mask:url(../assets/icon-census.svg) center/contain no-repeat;mask:url(../assets/icon-census.svg) center/contain no-repeat"></span></div>
+      <div style="background:var(--royal-800);border-radius:8px;padding:24px;display:flex;justify-content:center"><span style="display:block;width:64px;height:64px;flex:none;background:var(--paper-100);-webkit-mask:url(../assets/icon-bridge.svg) center/contain no-repeat;mask:url(../assets/icon-bridge.svg) center/contain no-repeat"></span></div>
+      <div style="background:var(--paper-300);border-radius:8px;padding:24px;display:flex;justify-content:center"><span style="display:block;width:64px;height:64px;flex:none;background:var(--ember-600);-webkit-mask:url(../assets/icon-substantiation.svg) center/contain no-repeat;mask:url(../assets/icon-substantiation.svg) center/contain no-repeat"></span></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:13.5px;line-height:1.55">Single colour, always — paper on dark, ink on light, and ember only when it is the view's one accent.</p>
+  </div>
+
+  <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:32px;margin-bottom:14px">
+    <p style="margin:0 0 22px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">extending the set · ring + lucide glyph</p>
+    <div style="display:flex;align-items:flex-start;gap:32px">
+      <div style="display:flex;gap:18px">
+        <div style="width:64px;height:64px;border:2px solid var(--ink-900);border-radius:50%;display:flex;align-items:center;justify-content:center">
+          <span style="display:block;width:26px;height:26px;background:var(--ink-900);-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/stethoscope.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/stethoscope.svg) center/contain no-repeat"></span>
+        </div>
+        <div style="width:64px;height:64px;border:2px solid var(--ink-900);border-radius:50%;display:flex;align-items:center;justify-content:center">
+          <span style="display:block;width:26px;height:26px;background:var(--ink-900);-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/scale.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/scale.svg) center/contain no-repeat"></span>
+        </div>
+      </div>
+      <p style="margin:0;max-width:60ch;font-size:13.5px;line-height:1.6">Where a section needs a marker the three do not cover — care delivered, the ruling — set a Lucide glyph inside a 2px ring at the same diameter. It is a stand-in pattern, not a peer: anything used repeatedly should be commissioned as custom art in the manner of the three above.</p>
+    </div>
+  </div>
+
+  <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;padding:28px">
+    <p style="margin:0 0 20px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">inline register · 16px, inherits colour, no ring</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px 14px;color:var(--text-body)">
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/file-text.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/file-text.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">file-text</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/scale.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/scale.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">scale</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/landmark.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/landmark.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">landmark</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/download.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/download.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">download</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/chart-line.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/chart-line.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">chart-line</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/circle-check.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/circle-check.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">circle-check</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/alert-triangle.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/alert-triangle.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">alert-triangle</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/lock.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/lock.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">lock</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/arrow-right.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/arrow-right.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">arrow-right</span></div>
+      <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/external-link.svg) center/contain no-repeat;mask:url(https://cdn.jsdelivr.net/npm/lucide-static@0.544.0/icons/external-link.svg) center/contain no-repeat"></span><span style="font-family:var(--font-mono);font-size:11.5px">external-link</span></div>
+    </div>
+    <p style="margin:22px 0 0;font-size:13px;line-height:1.55;color:var(--text-muted)">Lucide 0.544, masked to currentColor. Never larger than 20px inline, never in a coloured tile, never an emoji. Substitution flagged: no proprietary icon set was supplied.</p>
+  </div>
+</div>
+
+<div style="padding:64px 64px 0">
+  <p style="margin:0 0 10px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">08 · what changed</p>
+  <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-weight:500;font-size:34px;line-height:1.18;letter-spacing:.004em;color:var(--text-primary)">Retired, and what replaced it</h2>
+  <div style="background:var(--paper-000);border:1px solid var(--border-hairline);border-radius:8px;overflow:hidden">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:0;padding:12px 20px;border-bottom:1px solid var(--border-default)">
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">retired</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">now</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)">why</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;padding:14px 20px;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary)">navy as primary</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-accent)">royal #1F3168</p>
+      <p style="margin:0;font-size:13px;line-height:1.5">The manual leads with blue. Navy drops to ink, text and dark surfaces.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;padding:14px 20px;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary)">clay #C4744A</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-ember)">ember #E3753D</p>
+      <p style="margin:0;font-size:13px;line-height:1.5">Replaced entirely. The one-accent-per-view rule is unchanged.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;padding:14px 20px;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary)">geist display</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-accent)">cormorant garamond</p>
+      <p style="margin:0;font-size:13px;line-height:1.5">Serif takes the wordmark, hero statements and h1/h2. Geist keeps body, UI and mono.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;padding:14px 20px;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary)">mint arc field</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-accent)">gradient fields</p>
+      <p style="margin:0;font-size:13px;line-height:1.5">Hairline mint arcs give way to deep fields lit by a single soft bloom.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;padding:14px 20px;border-bottom:1px solid var(--border-hairline)">
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary)">no gradients, anywhere</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-accent)">one exception</p>
+      <p style="margin:0;font-size:13px;line-height:1.5">Gradient fields are now the single approved gradient. Everything else stays flat.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.5fr;padding:14px 20px">
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-primary)">span rule</p>
+      <p style="margin:0;font-family:var(--font-mono);font-size:12.5px;color:var(--text-accent)">arch edge</p>
+      <p style="margin:0;font-size:13px;line-height:1.5">The single raised arc is superseded by the arcade knocked out of the sheet's bottom edge.</p>
+    </div>
+  </div>
+  <p style="margin:24px 0 0;max-width:66ch;font-size:13.5px;line-height:1.6;color:var(--text-muted)">Unchanged: the three pillars, claims discipline and every approved figure; sentence case; the mono eyebrow; no emoji; the Velo firewall. Still outstanding — real font files, a simplified coin cut for favicon and embroidery, and the suspension-bridge glyph as vector.</p>
+</div>
+
+</div>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;archEdge&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Arch edge&quot;},&quot;archRadius&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;min&quot;:4,&quot;max&quot;:24,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Arch edge&quot;},&quot;archGap&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:10,&quot;min&quot;:2,&quot;max&quot;:32,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Arch edge&quot;},&quot;bloomRoundness&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:100,&quot;min&quot;:40,&quot;max&quot;:100,&quot;step&quot;:2,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Gradient fields&quot;},&quot;fieldPalette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Brand&quot;,&quot;Warm&quot;,&quot;Cool&quot;,&quot;Deep&quot;],&quot;default&quot;:&quot;Brand&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Gradient fields&quot;},&quot;fieldVariation&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1,&quot;min&quot;:1,&quot;max&quot;:40,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Gradient fields&quot;},&quot;grainStrength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.2,&quot;min&quot;:0,&quot;max&quot;:0.6,&quot;step&quot;:0.02,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Grain&quot;},&quot;grainScale&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:290,&quot;min&quot;:100,&quot;max&quot;:360,&quot;step&quot;:10,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Grain&quot;},&quot;grainCoarseness&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:0.72,&quot;min&quot;:0.3,&quot;max&quot;:1.4,&quot;step&quot;:0.02,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Grain&quot;}}">
+const PALETTES = {
+  Brand: { warm: [232,200,154], cool: [130,158,196], soft: [247,227,218] },
+  Warm:  { warm: [227,117,61],  cool: [232,200,154], soft: [250,239,230] },
+  Cool:  { warm: [159,182,228], cool: [63,103,182],  soft: [232,235,249] },
+  Deep:  { warm: [43,90,192],   cool: [15,46,110],   soft: [147,162,188] }
+};
+// base ramp + bloom recipe per named field
+const FIELDS = [
+  { angle:132, base:["#101E38","#1A3156","#2C4A80","#3E67A0"], blooms:[["warm",88,2,.95,42],["cool",72,20,.56,54]] },
+  { angle:118, base:["#1E2F6B","#5F69CB"],                     blooms:[["soft",97,48,.78,52],["ink",16,92,.95,60]] },
+  { angle:162, base:["#111A2B","#182742","#2F4694"],           blooms:[["ember",6,98,.88,50],["cobalt",62,26,.58,58]] },
+  { angle:148, base:["#080F1C","#122140","#22367A"],           blooms:[["cobalt",80,6,.8,56]] },
+  { angle:140, base:["#FCF3E4","#EFD7C0"],                     blooms:[["cobalt",84,10,.26,58],["soft",10,94,1,60]] }
+];
+
+// The muted steel-navy register — royal desaturated toward the reference, paper carried warmer.
+const OVERRIDES = {
+  "--royal-900":"#131F45","--royal-800":"#1F3168","--royal-700":"#2A3E85","--royal-600":"#3B4E9C",
+  "--royal-500":"#5A64C0","--royal-400":"#838AD0","--royal-300":"#A9AEE0","--royal-200":"#CCCFEE",
+  "--royal-100":"#E7E9F8","--royal-50":"#F4F5FC",
+  "--paper-000":"#FFFDF9","--paper-50":"#FCF5EA","--paper-100":"#F9EEDD","--paper-200":"#F5E7D4",
+  "--paper-300":"#F1DCCB","--paper-400":"#E3C9B4"
+};
+
+class Component extends DCLogic {
+  rng(seed) {
+    let t = seed >>> 0;
+    return () => {
+      t = (t + 0x6D2B79F5) >>> 0;
+      let x = Math.imul(t ^ (t >>> 15), 1 | t);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  field(spec, i, pal, round, rand) {
+    const j = (n) => (rand() - 0.5) * 2 * n;
+    const shape = round >= 95
+      ? "circle at"
+      : "ellipse " + Math.round(112 + j(8)) + "% " + Math.round(112 * (round / 100)) + "% at";
+    const layers = spec.blooms.map(([hue, x, y, a, spread]) => {
+      const FIXED = { ink: [19, 28, 45], ember: [227, 117, 61], cobalt: [90, 100, 192] };
+      const rgb = FIXED[hue] || pal[hue];
+      const px = Math.max(0, Math.min(100, Math.round(x + j(9))));
+      const py = Math.max(0, Math.min(100, Math.round(y + j(9))));
+      const sp = Math.round(spread + j(6));
+      const c = rgb.join(",");
+      // rev.2 falloff — four stops, so the bloom's edge dissolves instead of ending
+      return "radial-gradient(" + shape + " " + px + "% " + py + "%, rgba(" + c + "," + a.toFixed(2) + ") 0%, rgba(" + c + "," + (a * 0.54).toFixed(2) + ") " + Math.round(sp * 0.3) + "%, rgba(" + c + "," + (a * 0.11).toFixed(2) + ") " + Math.round(sp * 0.62) + "%, rgba(" + c + ",0) " + sp + "%)";
+    });
+    const ang = Math.round(spec.angle + j(14));
+    const stops = spec.base.map((c, k) => c + " " + Math.round((k / (spec.base.length - 1)) * 100) + "%");
+    layers.push("linear-gradient(" + ang + "deg, " + stops.join(", ") + ")");
+    return layers.join(", ");
+  }
+  renderVals() {
+    const on = this.props.archEdge ?? true;
+    const r = Math.max(4, Math.min(24, this.props.archRadius ?? 11));
+    const step = 2 * r + Math.max(2, this.props.archGap ?? 8);
+    const pal = PALETTES[this.props.fieldPalette] || PALETTES.Brand;
+    const round = Math.max(40, Math.min(100, this.props.bloomRoundness ?? 100));
+    const rand = this.rng((this.props.fieldVariation ?? 1) * 2654435761);
+    const vars = Object.assign({}, OVERRIDES, on
+      ? { "--arch-r": r + "px", "--arch-step": step + "px" }
+      : { "--arch-r": "0px", "--arch-step": "1px" });
+    FIELDS.forEach((spec, i) => { vars["--f" + (i + 1)] = this.field(spec, i, pal, round, rand); });
+
+    // rev.2 grain + roundness driving the secondary-bloom swatches
+    const rr = (round - 40) / 60;
+    vars["--br-w"] = (1.18 - 0.3 * rr).toFixed(3);
+    vars["--br-h"] = (0.74 + 0.42 * rr).toFixed(3);
+    const op = this.props.grainStrength ?? 0.18;
+    const freq = (this.props.grainCoarseness ?? 0.72).toFixed(2);
+    vars["--grain-src"] = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='" + freq + "' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E\")";
+    vars["--grain-op"] = String(op);
+    vars["--grain-op-light"] = (op * 0.48).toFixed(3);
+    vars["--grain-scale"] = (this.props.grainScale ?? 290) + "px";
+    return { cssVars: vars };
+  }
+}
+
+</script>
+</body>
+</html>

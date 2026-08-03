@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="../tokens/fonts.css">
+<link rel="stylesheet" href="../tokens/colors.css">
+<link rel="stylesheet" href="../tokens/typography.css">
+<link rel="stylesheet" href="../tokens/spacing.css">
+<link rel="stylesheet" href="../tokens/elevation.css">
+<link rel="stylesheet" href="../tokens/motion.css">
+<link rel="stylesheet" href="../tokens/base.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap">
+<style>
+body{margin:0;background:#f0eee9;font-family:Geist,system-ui,sans-serif}
+.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}
+.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 20px}
+.dv-tid{font:600 10px "Geist Mono",ui-monospace,Menlo,monospace;padding:3px 7px;background:#0A1226;color:#fff;border-radius:4px;text-decoration:none}
+.dv-tname{font:500 13px/1.2 Geist,system-ui,sans-serif;color:#1a1a1a}
+.dv-opts{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}
+.dv-oid{font:600 10.5px "Geist Mono",ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}
+.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 Geist,system-ui,sans-serif;color:rgba(0,0,0,.55);max-width:470px}
+.dv-card{max-width:100%;background:#FAF6F0;border:1px solid rgba(0,0,0,.14);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}
+.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}
+.dv-next{margin:22px 0 0;font:12px/1.5 Geist,system-ui,sans-serif;color:rgba(0,0,0,.5)}
+.sec{padding:20px 22px;border-bottom:1px dashed rgba(10,18,38,.22)}
+.eb{font:500 9px/1 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(10,18,38,.5);margin:0 0 10px}
+.h1{font:500 24px/1.15 Geist,system-ui,sans-serif;letter-spacing:-.028em;color:#0A1226;margin:0 0 10px}
+.h2{font:500 15px/1.25 Geist,system-ui,sans-serif;letter-spacing:-.02em;color:#0A1226;margin:0 0 8px}
+.p{font:400 11.5px/1.55 Geist,system-ui,sans-serif;color:#4A4842;margin:0 0 10px;text-wrap:pretty}
+.sm{font:400 10px/1.5 Geist,system-ui,sans-serif;color:#6B6862;margin:0}
+.mono{font:500 10px/1.4 "Geist Mono",ui-monospace,Menlo,monospace;color:rgba(10,18,38,.6)}
+.fig{font:500 22px/1 "Geist Mono",ui-monospace,Menlo,monospace;color:#0A1226;font-variant-numeric:tabular-nums}
+.bar{height:7px;border-radius:2px;background:rgba(10,18,38,.13)}
+.btn{display:inline-block;font:500 10.5px/1 Geist,system-ui,sans-serif;color:#FAF6F0;background:#12213F;padding:9px 12px;border-radius:5px}
+.btno{display:inline-block;font:500 10.5px/1 Geist,system-ui,sans-serif;color:#12213F;background:transparent;border:1px solid rgba(10,18,38,.28);padding:8px 12px;border-radius:5px}
+.box{border:1px dashed rgba(10,18,38,.28);border-radius:6px;display:flex;align-items:center;justify-content:center;font:500 9.5px/1.3 "Geist Mono",ui-monospace,Menlo,monospace;color:rgba(10,18,38,.45);text-align:center;letter-spacing:.06em;padding:8px}
+.crd{border:1px solid rgba(10,18,38,.14);border-radius:8px;background:#fff;padding:12px}
+.note{font:500 13px/1.25 Caveat,cursive;color:#C4744A}
+.row{display:flex;gap:10px}
+.stk{display:flex;flex-direction:column;gap:8px}
+.dash{border:1px dashed #C4744A;border-radius:6px;padding:10px;background:rgba(196,116,74,.05)}
+.navwf{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid rgba(10,18,38,.14);background:rgba(250,246,240,.9)}
+.navlk{display:flex;gap:12px}
+.navlk span{font:400 10px/1 Geist,system-ui,sans-serif;color:rgba(10,18,38,.6)}
+.wm{font:500 13px/.9 Geist,system-ui,sans-serif;color:#0A1226;letter-spacing:-.03em}
+.wm i{display:block;font:400 8px/1.2 Geist,system-ui,sans-serif;font-style:italic;color:rgba(10,18,38,.55);letter-spacing:.02em}
+.arc{background:#0A1226;color:#F0EEE9;position:relative;overflow:hidden}
+.arc .h1,.arc .h2{color:#F5F2EC}
+.arc .p{color:rgba(240,238,233,.72)}
+.arc .eb{color:rgba(168,220,205,.65)}
+.arcs{position:absolute;right:-120px;top:-90px;width:360px;height:360px;border-radius:50%;border:1px solid rgba(168,220,205,.16);box-shadow:0 0 0 40px rgba(168,220,205,.05),0 0 0 80px rgba(168,220,205,.04),0 0 0 120px rgba(168,220,205,.03)}
+</style></helmet>
+
+<section class="dv-turn" id="t3">
+<div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">2a's content as a plain wireframe — greyscale only, so the structure can be judged before the visual direction. Brand pass will run dark: navy and deep grounds.</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="3a">
+<div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a><span>Classic black-and-white wireframe. Same copy and order as <a class="dv-oid" href="#2a">2a</a>, no colour, no serif, no brand — hierarchy and sequence only.</span></div>
+<div class="dv-card" style="width:520px;background:#fff;border-color:#c9c9c9;box-shadow:none">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #111">
+    <div style="display:flex;align-items:center;gap:8px">
+      <div style="width:20px;height:20px;border:1px solid #111;border-radius:50%"></div>
+      <div style="width:54px;height:9px;background:#111"></div>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div style="width:54px;height:7px;background:#c9c9c9;border-radius:1px"></div><div style="width:40px;height:7px;background:#c9c9c9;border-radius:1px"></div>
+      <span style="font:500 10.5px/1 var(--font-sans);color:#111;border-bottom:1px solid #111;padding-bottom:2px">Model my census</span>
+    </div>
+  </div>
+
+  <div style="padding:32px 24px;border-bottom:1px solid #c9c9c9;background:#f6f6f6"><p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">01 · hero</p>
+    <p style="margin:0 0 12px;max-width:22ch;font:500 32px/1.08 var(--font-sans);letter-spacing:-.028em;color:#111">Care for your employees, funded by tax you already pay.</p>
+    <p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">Real doctors, $0 copay, no net cost to you.</p>
+    <div style="display:flex;gap:9px;margin-top:20px"><span style="display:inline-block;font:500 11.5px/1 var(--font-sans);color:#fff;background:#111;padding:11px 15px;border-radius:3px">Model my census</span><span style="display:inline-block;font:500 11.5px/1 var(--font-sans);color:#111;border:1px solid #111;padding:10px 15px;border-radius:3px">How it works</span></div></div>
+
+  <div style="padding:32px 24px;border-bottom:1px solid #c9c9c9"><p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">02 · estimator</p>
+    <p style="margin:0;font:500 21px/1.14 var(--font-sans);letter-spacing:-.02em;color:#111">What you would save</p>
+    <div style="margin-top:16px;border:1px solid #111;border-radius:3px;padding:16px">
+      <div style="display:flex;gap:10px;margin-bottom:10px"><div style="flex:1"><p style="margin:0 0 5px;font:500 9px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#767676">employees</p><div style="border:1px solid #111;border-radius:3px;padding:9px 10px;font:500 12.5px/1 var(--font-mono);color:#111;background:#fff">20</div></div><div style="flex:1"><p style="margin:0 0 5px;font:500 9px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#767676">avg salary</p><div style="border:1px solid #111;border-radius:3px;padding:9px 10px;font:500 12.5px/1 var(--font-mono);color:#111;background:#fff">$58,000</div></div></div>
+      <div style="display:flex;gap:10px;margin-bottom:16px"><div style="flex:1"><p style="margin:0 0 5px;font:500 9px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#767676">state</p><div style="border:1px solid #111;border-radius:3px;padding:9px 10px;font:500 12.5px/1 var(--font-mono);color:#111;background:#fff">Ohio</div></div><div style="flex:1"><p style="margin:0 0 5px;font:500 9px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#767676">plan year</p><div style="border:1px solid #111;border-radius:3px;padding:9px 10px;font:500 12.5px/1 var(--font-mono);color:#111;background:#fff">2027</div></div></div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;padding-top:16px;border-top:1px solid #c9c9c9">
+        <div>
+          <p style="margin:0 0 5px;font:500 9px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:#767676">your annual saving</p>
+          <p style="margin:0;font:500 32px/1 var(--font-mono);letter-spacing:-.02em;color:#111;font-variant-numeric:tabular-nums">$13,620</p>
+        </div>
+        <span style="display:inline-block;font:500 11.5px/1 var(--font-sans);color:#fff;background:#111;padding:11px 15px;border-radius:3px">Model my census</span>
+      </div>
+    </div>
+    <p style="margin:9px 0 0;font:400 10.5px/1.5 var(--font-sans);color:#767676">Four fields. No email.</p></div>
+
+  <div style="padding:32px 24px;border-bottom:1px solid #c9c9c9"><p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">03 · figures</p>
+    <div style="display:flex;gap:24px">
+      <div style="flex:1"><p style="margin:0 0 6px;font:500 23px/1 var(--font-mono);color:#111;font-variant-numeric:tabular-nums">$681</p><p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">Saved per employee, per year.</p></div>
+      <div style="flex:1"><p style="margin:0 0 6px;font:500 23px/1 var(--font-mono);color:#111;font-variant-numeric:tabular-nums">4%</p><p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">More take-home pay for them.</p></div>
+      <div style="flex:1"><p style="margin:0 0 6px;font:500 23px/1 var(--font-mono);color:#111;font-variant-numeric:tabular-nums">$0</p><p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">Copay at the doctor.</p></div>
+    </div></div>
+
+  <div style="padding:32px 24px;border-bottom:1px solid #c9c9c9"><p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">04 · how it works</p>
+    <p style="margin:0;font:500 21px/1.14 var(--font-sans);letter-spacing:-.02em;color:#111">Four steps</p>
+    <div style="display:flex;flex-direction:column;gap:11px;margin-top:16px">
+      <div style="display:flex;gap:12px;align-items:baseline"><span style="font:500 10px/1.4 var(--font-mono);color:#767676;flex:none">01</span><p style="margin:0;font:400 12.5px/1.5 var(--font-sans);color:#3a3a3a">Your employee does a health assessment.</p></div>
+      <div style="display:flex;gap:12px;align-items:baseline"><span style="font:500 10px/1.4 var(--font-mono);color:#767676;flex:none">02</span><p style="margin:0;font:400 12.5px/1.5 var(--font-sans);color:#3a3a3a">They see a doctor, nurse or therapist.</p></div>
+      <div style="display:flex;gap:12px;align-items:baseline"><span style="font:500 10px/1.4 var(--font-mono);color:#767676;flex:none">03</span><p style="margin:0;font:400 12.5px/1.5 var(--font-sans);color:#3a3a3a">We document the visit and reconcile payroll.</p></div>
+      <div style="display:flex;gap:12px;align-items:baseline"><span style="font:500 10px/1.4 var(--font-mono);color:#767676;flex:none">04</span><p style="margin:0;font:400 12.5px/1.5 var(--font-sans);color:#3a3a3a">Your FICA bill drops. So does theirs.</p></div>
+    </div></div>
+
+  <div style="padding:32px 24px;border-bottom:1px solid #c9c9c9;background:#f6f6f6"><p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">05 · what your crew gets</p>
+    <p style="margin:0;font:500 21px/1.14 var(--font-sans);letter-spacing:-.02em;color:#111">A doctor before the shift</p>
+    <div style="margin-top:15px;display:flex;flex-direction:column;gap:8px">
+      <p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">24/7 telemedicine, in English or Spanish.</p>
+      <p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">Licensed therapists, no six-week wait.</p>
+      <p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">$0 at the point of care.</p>
+    </div>
+    <div style="margin-top:18px"><div style="height:86px;border:1px solid #c9c9c9;background:linear-gradient(135deg, transparent calc(50% - .5px), #c9c9c9 50%, transparent calc(50% + .5px)), linear-gradient(45deg, transparent calc(50% - .5px), #c9c9c9 50%, transparent calc(50% + .5px)), #f6f6f6;display:flex;align-items:center;justify-content:center"><span style="font:500 9px/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:#767676;background:#f6f6f6;padding:4px 7px">photo — shop floor, unpeopled</span></div></div></div>
+
+  <div style="padding:32px 24px;border-bottom:1px solid #c9c9c9"><p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">06 · the honest part</p>
+    <p style="margin:0;font:500 21px/1.14 var(--font-sans);letter-spacing:-.02em;color:#111">So it’s free money?</p>
+    <div style="margin-top:13px;display:flex;flex-direction:column;gap:9px">
+      <p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">No. Care has to be delivered and documented — no visit, no saving.</p>
+      <p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">We’re paid a commission by the plan, disclosed before you enrol. Not from your saving, not from their pay.</p>
+    </div></div>
+
+  <div style="padding:32px 24px;border-bottom:1px solid #c9c9c9;background:#f6f6f6"><p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">07 · for your cpa</p>
+    <p style="margin:0;font:500 21px/1.14 var(--font-sans);letter-spacing:-.02em;color:#111">Send them the file</p>
+    <div style="margin:13px 0 18px"><p style="margin:0;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">Plan document, the ruling we design against, and what we will not claim. Ungated.</p></div>
+    <span style="display:inline-block;font:500 11.5px/1 var(--font-sans);color:#111;border:1px solid #111;padding:10px 15px;border-radius:3px">Download the compliance package</span></div>
+
+  <div style="padding:32px 24px;border-bottom:1px solid #c9c9c9">
+    <p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">08 · talk to us</p>
+    <p style="margin:0;font:500 21px/1.14 var(--font-sans);letter-spacing:-.02em;color:#111">Want to hear more?</p>
+    <p style="margin:12px 0 20px;font:400 12.5px/1.55 var(--font-sans);color:#3a3a3a">Twenty minutes, no pitch deck. Or put it in writing and we will answer in one.</p>
+    <div style="display:flex;gap:12px;align-items:stretch">
+      <div style="flex:1;border:1px solid #111;border-radius:3px;padding:14px">
+        <p style="margin:0 0 4px;font:500 12.5px/1.3 var(--font-sans);color:#111">Book a 20-minute call</p>
+        <p style="margin:0 0 12px;font:400 10.5px/1.45 var(--font-sans);color:#767676">Pick a slot. Bring your CPA.</p>
+        <div style="display:flex;gap:6px;margin-bottom:12px">
+          <div style="flex:1;border:1px solid #c9c9c9;border-radius:2px;padding:7px 0;text-align:center;font:500 9.5px/1 var(--font-mono);color:#111">TUE 10:00</div>
+          <div style="flex:1;border:1px solid #c9c9c9;border-radius:2px;padding:7px 0;text-align:center;font:500 9.5px/1 var(--font-mono);color:#767676">TUE 14:30</div>
+          <div style="flex:1;border:1px solid #c9c9c9;border-radius:2px;padding:7px 0;text-align:center;font:500 9.5px/1 var(--font-mono);color:#767676">WED 09:00</div>
+        </div>
+        <span style="display:inline-block;font:500 11.5px/1 var(--font-sans);color:#fff;background:#111;padding:10px 14px;border-radius:3px">Pick a time</span>
+      </div>
+      <div style="flex:1;border:1px solid #c9c9c9;border-radius:3px;padding:14px;background:#f6f6f6">
+        <p style="margin:0 0 4px;font:500 12.5px/1.3 var(--font-sans);color:#111">Send a question</p>
+        <p style="margin:0 0 12px;font:400 10.5px/1.45 var(--font-sans);color:#767676">Goes to a person, not a queue.</p>
+        <div style="border:1px solid #c9c9c9;border-radius:2px;padding:8px 10px;margin-bottom:6px;background:#fff;font:400 10.5px/1 var(--font-sans);color:#767676">Work email</div>
+        <div style="border:1px solid #c9c9c9;border-radius:2px;padding:8px 10px;height:34px;margin-bottom:12px;background:#fff;font:400 10.5px/1 var(--font-sans);color:#767676">Your question</div>
+        <span style="display:inline-block;font:500 11.5px/1 var(--font-sans);color:#111;border:1px solid #111;padding:9px 14px;border-radius:3px">Send it</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:36px 24px 28px;border-top:1px solid #111">
+    <p style="margin:0 0 10px;font:500 9px/1 var(--font-mono);letter-spacing:.16em;text-transform:uppercase;color:#767676">09 · closing</p>
+    <p style="margin:0 0 18px;max-width:22ch;font:500 26px/1.1 var(--font-sans);letter-spacing:-.024em;color:#111">Run your numbers.</p>
+    <div style="margin-bottom:30px"><span style="display:inline-block;font:500 11.5px/1 var(--font-sans);color:#fff;background:#111;padding:11px 15px;border-radius:3px">Model my census</span></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;padding-top:20px;border-top:1px solid #c9c9c9">
+      <div style="display:flex;align-items:center;gap:8px"><div style="width:18px;height:18px;border:1px solid #111;border-radius:50%"></div><div style="width:48px;height:8px;background:#c9c9c9;border-radius:1px"></div></div>
+      <p style="margin:0;max-width:34ch;text-align:right;font:400 9px/1.5 var(--font-sans);color:#767676">Licensed broker. Plan administered by US Health Center. Not tax advice. IRC §125 · §213(d)</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: “take <a class="dv-oid" href="#3a">3a</a> into the dark brand pass” · “add a mobile wireframe beside it” · “wireframe the estimator result state”</p>
+</section>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">Homepage, 8 sections — owner first, CPA evidence one scroll down, “model my census” as the single action. Three answers to “so it’s free money — what’s in it for you?”</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Rebuilt on the brand manual, Mercury-style: short lines, lots of air, the estimator as the hero product shot. Roughly a third of the copy.</div>
+<div class="dv-card" style="width:520px;background:var(--paper-100)">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--border-hairline)">
+    <div style="display:flex;align-items:center;gap:9px"><span style="display:block;width:20px;height:19.8px;flex:none;background:var(--ink-900);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span><p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:15px;letter-spacing:.14em;color:var(--ink-900)">BRIDGE</p></div>
+    <div style="display:flex;gap:16px;align-items:center">
+      <span style="font:400 11px/1 var(--font-sans);color:var(--graphite-500)">How it works</span>
+      <span style="font:400 11px/1 var(--font-sans);color:var(--graphite-500)">Evidence</span>
+      <span style="font:500 11px/1 var(--font-sans);color:var(--royal-800)">Model my census</span>
+    </div>
+  </div>
+
+  <div style="background:radial-gradient(circle at 88% 2%, rgba(232,200,154,.92) 0%, rgba(232,200,154,0) 44%), radial-gradient(circle at 72% 20%, rgba(120,150,220,.5) 0%, rgba(120,150,220,0) 58%), linear-gradient(132deg, #0E1A38 0%, #16264F 36%, #22397A 68%, #2E4E9E 100%);padding:52px 24px 60px;-webkit-mask-image:radial-gradient(circle at 15px 100%, transparent 11px, #000 11.5px);mask-image:radial-gradient(circle at 15px 100%, transparent 11px, #000 11.5px);-webkit-mask-size:30px 100%;mask-size:30px 100%;-webkit-mask-repeat:repeat-x;mask-repeat:repeat-x">
+    <p style="margin:0 0 12px;font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(254,248,241,.6)">section 125 benefit plan</p>
+    <p style="margin:0 0 14px;max-width:20ch;font-family:var(--font-serif);font-weight:500;font-size:38px;line-height:1.06;color:var(--paper-100)">Care for your employees, funded by tax you already pay.</p>
+    <p style="margin:0;font:400 13px/1.55 var(--font-sans);color:rgba(254,248,241,.82)">Real doctors, $0 copay, no net cost to you.</p>
+    <div style="display:flex;gap:9px;margin-top:22px"><span style="display:inline-block;font:500 12px/1 var(--font-sans);color:var(--ink-900);background:var(--paper-100);padding:12px 16px;border-radius:5px">Model my census</span><span style="display:inline-block;font:500 12px/1 var(--font-sans);color:var(--paper-100);border:1px solid rgba(254,248,241,.34);padding:11px 16px;border-radius:5px">How it works</span></div>
+  </div>
+
+  <div style="padding:36px 24px;border-bottom:1px solid var(--border-hairline)">
+    <p style="margin:0 0 12px;font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite-500)">your numbers</p>
+    <p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:22pxpx;line-height:1.1;color:var(--ink-900)">What you would save</p>
+    <div style="margin-top:18px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--paper-000);padding:16px">
+      <div style="display:flex;gap:10px;margin-bottom:10px"><div style="flex:1"><p style="margin:0 0 6px;font:500 9.5px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite-500)">employees</p><div style="border:1px solid var(--border-default);border-radius:5px;padding:9px 11px;font:500 13px/1 var(--font-mono);color:var(--ink-900);background:var(--paper-000)">20</div></div><div style="flex:1"><p style="margin:0 0 6px;font:500 9.5px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite-500)">avg salary</p><div style="border:1px solid var(--border-default);border-radius:5px;padding:9px 11px;font:500 13px/1 var(--font-mono);color:var(--ink-900);background:var(--paper-000)">$58,000</div></div></div>
+      <div style="display:flex;gap:10px;margin-bottom:16px"><div style="flex:1"><p style="margin:0 0 6px;font:500 9.5px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite-500)">state</p><div style="border:1px solid var(--border-default);border-radius:5px;padding:9px 11px;font:500 13px/1 var(--font-mono);color:var(--ink-900);background:var(--paper-000)">Ohio</div></div><div style="flex:1"><p style="margin:0 0 6px;font:500 9.5px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite-500)">plan year</p><div style="border:1px solid var(--border-default);border-radius:5px;padding:9px 11px;font:500 13px/1 var(--font-mono);color:var(--ink-900);background:var(--paper-000)">2027</div></div></div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border-hairline)">
+        <div>
+          <p style="margin:0 0 5px;font:500 9.5px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--graphite-500)">your annual saving</p>
+          <p style="margin:0;font:500 34px/1 var(--font-mono);letter-spacing:-.02em;color:var(--text-ember);font-variant-numeric:tabular-nums">$13,620</p>
+        </div>
+        <span style="display:inline-block;font:500 12px/1 var(--font-sans);color:var(--paper-100);background:var(--royal-800);padding:12px 16px;border-radius:5px">Model my census</span>
+      </div>
+    </div>
+    <p style="margin:10px 0 0;font:400 11px/1.5 var(--font-sans);color:var(--graphite-500)">Four fields. No email.</p>
+  </div>
+
+  <div style="padding:36px 24px;border-bottom:1px solid var(--border-hairline)">
+    <div style="display:flex;gap:26px">
+      <div style="flex:1"><p style="margin:0 0 6px;font:500 24px/1 var(--font-mono);color:var(--ink-900);font-variant-numeric:tabular-nums">$681</p><p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">Saved per employee, per year.</p></div>
+      <div style="flex:1"><p style="margin:0 0 6px;font:500 24px/1 var(--font-mono);color:var(--ink-900);font-variant-numeric:tabular-nums">4%</p><p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">More take-home pay for them.</p></div>
+      <div style="flex:1"><p style="margin:0 0 6px;font:500 24px/1 var(--font-mono);color:var(--ink-900);font-variant-numeric:tabular-nums">$0</p><p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">Copay at the doctor.</p></div>
+    </div>
+  </div>
+
+  <div style="padding:36px 24px;border-bottom:1px solid var(--border-hairline)">
+    <p style="margin:0 0 12px;font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite-500)">how it works</p>
+    <p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:22pxpx;line-height:1.1;color:var(--ink-900)">Four steps</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px">
+      <div style="display:flex;gap:12px;align-items:baseline"><span style="font:500 10px/1.4 var(--font-mono);color:var(--royal-500);flex:none">01</span><p style="margin:0;font:400 13px/1.5 var(--font-sans);color:var(--graphite-700)">Your employee does a health assessment.</p></div>
+      <div style="display:flex;gap:12px;align-items:baseline"><span style="font:500 10px/1.4 var(--font-mono);color:var(--royal-500);flex:none">02</span><p style="margin:0;font:400 13px/1.5 var(--font-sans);color:var(--graphite-700)">They see a doctor, nurse or therapist.</p></div>
+      <div style="display:flex;gap:12px;align-items:baseline"><span style="font:500 10px/1.4 var(--font-mono);color:var(--royal-500);flex:none">03</span><p style="margin:0;font:400 13px/1.5 var(--font-sans);color:var(--graphite-700)">We document the visit and reconcile payroll.</p></div>
+      <div style="display:flex;gap:12px;align-items:baseline"><span style="font:500 10px/1.4 var(--font-mono);color:var(--royal-500);flex:none">04</span><p style="margin:0;font:400 13px/1.5 var(--font-sans);color:var(--graphite-700)">Your FICA bill drops. So does theirs.</p></div>
+    </div>
+  </div>
+
+  <div style="padding:36px 24px;border-bottom:1px solid var(--border-hairline);background:var(--paper-000)">
+    <p style="margin:0 0 12px;font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite-500)">what your crew gets</p>
+    <p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:22pxpx;line-height:1.1;color:var(--ink-900)">A doctor before the shift</p>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:9px">
+      <p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">24/7 telemedicine, in English or Spanish.</p>
+      <p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">Licensed therapists, no six-week wait.</p>
+      <p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">$0 at the point of care.</p>
+    </div>
+  </div>
+
+  <div style="padding:36px 24px;border-bottom:1px solid var(--border-hairline)">
+    <p style="margin:0 0 12px;font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite-500)">the honest part</p>
+    <p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:22pxpx;line-height:1.1;color:var(--ink-900)">So it’s free money?</p>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px">
+      <p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">No. Care has to be delivered and documented — no visit, no saving.</p>
+      <p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">We’re paid a commission by the plan, disclosed before you enrol. Not from your saving, not from their pay.</p>
+    </div>
+  </div>
+
+  <div style="padding:36px 24px;border-bottom:1px solid var(--border-hairline);background:var(--paper-300)">
+    <p style="margin:0 0 12px;font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite-500)">for your cpa</p>
+    <p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:22pxpx;line-height:1.1;color:var(--ink-900)">Send them the file</p>
+    <div style="margin-top:14px;margin-bottom:18px"><p style="margin:0;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">Plan document, the ruling we design against, and what we will not claim. Ungated.</p></div>
+    <span style="display:inline-block;font:500 12px/1 var(--font-sans);color:var(--ink-900);border:1px solid var(--border-strong);padding:11px 16px;border-radius:5px">Download the compliance package</span>
+  </div>
+
+  <div style="padding:36px 24px;border-bottom:1px solid var(--border-hairline)">
+    <p style="margin:0 0 12px;font:500 10px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--graphite-500)">talk to us</p>
+    <p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:22px;line-height:1.1;color:var(--ink-900)">Want to hear more?</p>
+    <p style="margin:12px 0 20px;font:400 13px/1.55 var(--font-sans);color:var(--graphite-700)">Twenty minutes, no pitch deck. Or put it in writing and we’ll answer in one.</p>
+    <div style="display:flex;gap:12px;align-items:stretch">
+      <div style="flex:1;border:1px solid var(--border-hairline);border-radius:8px;background:var(--paper-000);padding:16px">
+        <p style="margin:0 0 4px;font:500 13px/1.3 var(--font-sans);color:var(--ink-900)">Book a 20-minute call</p>
+        <p style="margin:0 0 14px;font:400 11px/1.45 var(--font-sans);color:var(--graphite-500)">Pick a slot. Bring your CPA.</p>
+        <div style="display:flex;gap:6px;margin-bottom:14px">
+          <div style="flex:1;border:1px solid var(--royal-800);border-radius:4px;padding:7px 0;text-align:center;font:500 10px/1 var(--font-mono);color:var(--royal-800)">TUE 10:00</div>
+          <div style="flex:1;border:1px solid var(--border-default);border-radius:4px;padding:7px 0;text-align:center;font:500 10px/1 var(--font-mono);color:var(--graphite-500)">TUE 14:30</div>
+          <div style="flex:1;border:1px solid var(--border-default);border-radius:4px;padding:7px 0;text-align:center;font:500 10px/1 var(--font-mono);color:var(--graphite-500)">WED 09:00</div>
+        </div>
+        <span style="display:inline-block;font:500 12px/1 var(--font-sans);color:var(--paper-100);background:var(--royal-800);padding:11px 15px;border-radius:5px">Pick a time</span>
+      </div>
+      <div style="flex:1;border:1px solid var(--border-hairline);border-radius:8px;background:var(--paper-300);padding:16px">
+        <p style="margin:0 0 4px;font:500 13px/1.3 var(--font-sans);color:var(--ink-900)">Send a question</p>
+        <p style="margin:0 0 14px;font:400 11px/1.45 var(--font-sans);color:var(--graphite-500)">Goes to a person, not a queue.</p>
+        <div style="border:1px solid var(--border-default);border-radius:4px;padding:9px 11px;margin-bottom:6px;background:var(--paper-000);font:400 11px/1 var(--font-sans);color:var(--graphite-400)">Work email</div>
+        <div style="border:1px solid var(--border-default);border-radius:4px;padding:9px 11px;height:34px;margin-bottom:14px;background:var(--paper-000);font:400 11px/1 var(--font-sans);color:var(--graphite-400)">Your question</div>
+        <span style="display:inline-block;font:500 12px/1 var(--font-sans);color:var(--ink-900);border:1px solid var(--border-strong);padding:10px 15px;border-radius:5px">Send it</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--ink-900);padding:44px 24px 34px">
+    <p style="margin:0 0 20px;max-width:22ch;font-family:var(--font-serif);font-weight:500;font-size:28px;line-height:1.1;color:var(--paper-100)">Run your numbers.</p>
+    <div style="display:flex;gap:9px;margin-bottom:34px"><span style="display:inline-block;font:500 12px/1 var(--font-sans);color:var(--ink-900);background:var(--paper-100);padding:12px 16px;border-radius:5px">Model my census</span></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;padding-top:22px;border-top:1px solid var(--border-inverse)">
+      <div style="display:flex;align-items:center;gap:8px"><span style="display:block;width:18px;height:17.8px;flex:none;background:var(--paper-100);-webkit-mask:url(../assets/bridge-coin.svg) center/contain no-repeat;mask:url(../assets/bridge-coin.svg) center/contain no-repeat"></span><p style="margin:0;font-family:var(--font-serif);font-weight:500;font-size:13px;letter-spacing:.14em;color:var(--paper-100)">BRIDGE</p></div>
+      <p style="margin:0;max-width:34ch;text-align:right;font:400 9.5px/1.5 var(--font-sans);color:rgba(254,248,241,.5)">Licensed broker. Plan administered by US Health Center. Not tax advice. IRC §125 · §213(d)</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="dv-opt" id="2b">
+<div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>Memo-dry, proof-first. Same eight sections, inverted: the position and the ruling open the page, the estimator closes it. Reads like something your CPA wrote.</div>
+<div class="dv-card" style="width:470px">
+  <div class="navwf"><div class="wm">bridge<i>benefits</i></div><div class="navlk"><span>How it works</span><span>Evidence</span><span>Why us</span><span style="color:#0A1226;font-weight:500">Model my census</span></div></div>
+
+  <div class="sec" style="background:#fff">
+    <p class="eb">position · rev. 07.2026 · prepared for owner and cpa review</p>
+    <h1 class="h1" style="font-size:21px">Care for your employees, funded by tax you already pay.</h1>
+    <p class="p">Bridge brokers a Section 125 Fixed Indemnity Benefit Plan administered by US Health Center. Authority: IRC §125 · IRC §213(d). Contrary authority, disclosed here rather than omitted: CCA 202323006.</p>
+    <div class="row" style="margin-top:12px"><span class="btn">Model my census</span><span class="btno">Download the compliance package</span></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">1 · the question we are asked first</p>
+    <h2 class="h2">What’s in it for us</h2>
+    <p class="p">A fair question, and the reason this page is ordered the way it is. Bridge is compensated by commission from the plan, disclosed in writing before enrolment. It is not deducted from your saving and not deducted from employee pay. The saving itself is not a credit, not a loophole, and not available without care being delivered and documented.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">2 · authority &amp; audit defence</p>
+    <h2 class="h2">The ruling, first</h2>
+    <p class="p">CCA 202323006 holds that indemnity payments made without an actual, unreimbursed medical expense are taxable wages. The plan is designed against that holding: a substantiated §213(d) encounter precedes every reconciled dollar, and the audit file is retained on your behalf.</p>
+    <div class="crd" style="padding:0;overflow:hidden">
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.14)"><span class="mono" style="flex:1">authority</span><span class="mono" style="flex:1.6">what it establishes</span></div>
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.08)"><span class="mono" style="flex:1;color:#0A1226">IRC §125</span><span class="sm" style="flex:1.6">Pre-tax treatment under a written plan</span></div>
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.08)"><span class="mono" style="flex:1;color:#0A1226">IRC §213(d)</span><span class="sm" style="flex:1.6">What qualifies as a medical expense</span></div>
+      <div class="row" style="gap:0;padding:9px 12px"><span class="mono" style="flex:1;color:#0A1226">CCA 202323006</span><span class="sm" style="flex:1.6">The limit we design against</span></div>
+    </div>
+    <div class="dash" style="margin-top:10px"><p class="mono" style="color:#C4744A;margin:0 0 5px">pending US Health Center approval</p><p class="p" style="margin:0">Audit representation coverage — figures withheld until sign-off.</p></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">3 · method</p>
+    <h2 class="h2">How it works</h2>
+    <div class="stk">
+      <div class="row" style="gap:12px"><span class="mono">3.1</span><p class="p" style="margin:0">Dynamic health risk assessment completed by the employee.</p></div>
+      <div class="row" style="gap:12px"><span class="mono">3.2</span><p class="p" style="margin:0">Care delivered by licensed clinicians; the encounter is documented.</p></div>
+      <div class="row" style="gap:12px"><span class="mono">3.3</span><p class="p" style="margin:0">Expense substantiated under §213(d), reconciled in payroll.</p></div>
+      <div class="row" style="gap:12px"><span class="mono">3.4</span><p class="p" style="margin:0">Employer and employee FICA liability reduced. File retained.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">4 · substantiated figures</p>
+    <div class="crd" style="padding:0;overflow:hidden">
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.14)"><span class="mono" style="flex:1">figure</span><span class="mono" style="flex:2">what it measures</span><span class="mono" style="flex:1">source</span></div>
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.08)"><span class="mono" style="flex:1;color:#0A1226">$681</span><span class="sm" style="flex:2">Net employer FICA saving / enrolled employee / yr</span><span class="sm" style="flex:1">method + sample</span></div>
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.08)"><span class="mono" style="flex:1;color:#0A1226">4%</span><span class="sm" style="flex:2">Average employee take-home increase</span><span class="sm" style="flex:1">method + sample</span></div>
+      <div class="row" style="gap:0;padding:9px 12px"><span class="mono" style="flex:1;color:#0A1226">$0</span><span class="sm" style="flex:2">Copay at point of care; net cost to employer</span><span class="sm" style="flex:1">plan document</span></div>
+    </div>
+    <p class="sm" style="margin-top:10px">A monthly dollar equivalent of the 4% is deliberately absent. It varies per employee; we will not publish it.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">5 · benefit delivered</p>
+    <h2 class="h2">What your crew gets</h2>
+    <p class="p">24/7 access to physicians, nurses, licensed therapists and wellness coaches. Bilingual telemedicine, $0 copay, dashboard in 60+ languages. The plan addresses time poverty in a shift-based workforce, not price sensitivity.</p>
+    <div class="row"><div class="box" style="flex:1;height:56px">CARE TABLE · WHO, WHEN, COST</div></div>
+  </div>
+
+  <div class="sec" style="background:#fff">
+    <p class="eb">6 · model your position</p>
+    <h2 class="h2">Model your position</h2>
+    <div class="crd" style="background:#FAF6F0">
+      <div class="row" style="margin-bottom:10px"><div style="flex:1"><p class="mono" style="margin:0 0 5px">employees</p><div class="box" style="height:30px">20</div></div><div style="flex:1"><p class="mono" style="margin:0 0 5px">avg salary</p><div class="box" style="height:30px">$58,000</div></div></div>
+      <div class="row" style="margin-bottom:12px"><div style="flex:1"><p class="mono" style="margin:0 0 5px">state</p><div class="box" style="height:30px">OHIO</div></div><div style="flex:1"><p class="mono" style="margin:0 0 5px">plan year</p><div class="box" style="height:30px">2027</div></div></div>
+      <span class="btn">Model my census</span>
+    </div>
+    <p class="sm" style="margin-top:8px">Assumes full enrolment and delivered, substantiated care. Your figure changes when either does.</p>
+  </div>
+
+  <div class="sec" style="border-bottom:none;background:#0A1226;padding-top:22px">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div class="wm" style="color:#F5F2EC">bridge<i style="color:rgba(240,238,233,.55)">benefits</i></div>
+      <div class="row" style="gap:26px">
+        <div class="stk" style="gap:6px"><p class="mono" style="color:rgba(168,220,205,.6)">plan</p><p class="sm" style="color:rgba(240,238,233,.7)">How it works</p><p class="sm" style="color:rgba(240,238,233,.7)">Model my census</p></div>
+        <div class="stk" style="gap:6px"><p class="mono" style="color:rgba(168,220,205,.6)">evidence</p><p class="sm" style="color:rgba(240,238,233,.7)">Compliance package</p><p class="sm" style="color:rgba(240,238,233,.7)">What we will not claim</p></div>
+      </div>
+    </div>
+    <p class="sm" style="margin-top:18px;color:rgba(240,238,233,.45)">Bridge is a licensed broker, compensated by commission and disclosed before enrolment. Fixed Indemnity Benefit Plan administered by US Health Center. Nothing here is tax advice. IRC §125 · IRC §213(d) · CCA 202323006</p>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="2c">
+<div class="dv-olabel"><a class="dv-oid" href="#2c">2c</a>Hybrid: plainspoken hero, then the estimator immediately — proof sits under the result, where the doubt actually lands. Fastest to the action.</div>
+<div class="dv-card" style="width:470px">
+  <div class="navwf"><div class="wm">bridge<i>benefits</i></div><div class="navlk"><span>How it works</span><span>Evidence</span><span>Why us</span><span style="color:#0A1226;font-weight:500">Model my census</span></div></div>
+
+  <div class="sec arc" style="padding-bottom:24px"><div class="arcs"></div>
+    <p class="eb">section 125 fixed indemnity benefit plan · admin. by US Health Center</p>
+    <h1 class="h1">Start with your own numbers</h1>
+    <p class="p">Care for your employees, funded by tax you already pay. Four fields and you’ll see the position for your payroll — every assumption named underneath, including the ruling that limits it and how we get paid.</p>
+    <div class="crd" style="margin-top:14px;background:rgba(250,246,240,.06);border-color:rgba(240,238,233,.22)">
+      <div class="row" style="margin-bottom:10px"><div style="flex:1"><p class="mono" style="margin:0 0 5px;color:rgba(168,220,205,.7)">employees</p><div class="box" style="height:30px;color:rgba(240,238,233,.7);border-color:rgba(240,238,233,.3)">20</div></div><div style="flex:1"><p class="mono" style="margin:0 0 5px;color:rgba(168,220,205,.7)">avg salary</p><div class="box" style="height:30px;color:rgba(240,238,233,.7);border-color:rgba(240,238,233,.3)">$58,000</div></div></div>
+      <span class="btn" style="background:#C4744A">Model my census</span>
+    </div>
+  </div>
+
+  <div class="sec" style="background:#fff">
+    <p class="eb">modelled position · illustrative</p>
+    <div class="row">
+      <div style="flex:1"><p class="fig">$13,620</p><p class="sm" style="margin-top:5px">Annual net employer FICA saving, at $681 per enrolled employee.</p></div>
+      <div style="flex:1"><p class="fig">4%</p><p class="sm" style="margin-top:5px">Average take-home increase per employee.</p></div>
+    </div>
+    <p class="sm" style="margin-top:10px">Assumes full enrolment and delivered, substantiated care. Nothing is saved on a non-participant.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">the doubt, answered here</p>
+    <h2 class="h2">What’s in it for us</h2>
+    <p class="p">It isn’t free. Care is delivered, documented, and only then does the payroll tax fall — no encounter, no saving. And we’re paid a commission by the plan, disclosed in writing before you enrol, taken from neither your saving nor your employees’ pay.</p>
+    <div class="row"><span class="btno">Read our disclosure</span><span class="btno">What we will not claim</span></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">mechanism</p>
+    <h2 class="h2">How it works</h2>
+    <div class="row"><div class="box" style="flex:1;height:52px">01<br>INTAKE</div><div class="box" style="flex:1;height:52px">02<br>CARE</div><div class="box" style="flex:1;height:52px">03<br>SUBSTANTIATE</div><div class="box" style="flex:1;height:52px">04<br>PAYROLL</div></div>
+    <p class="sm" style="margin-top:8px">One sentence of copy under each step; horizontal on desktop, stacked on mobile.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">audit defence</p>
+    <h2 class="h2">What your CPA will ask</h2>
+    <p class="p">The IRS held that indemnity payments without an actual, unreimbursed medical expense are taxable wages. We agree. Substantiation is the product; the audit file is retained on your behalf and reconcilable line by line.</p>
+    <div class="dash"><p class="mono" style="color:#C4744A;margin:0 0 5px">awaiting US Health Center approval</p><p class="p" style="margin:0">Employer and employee audit representation coverage. Figures pending.</p></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">your workforce</p>
+    <h2 class="h2">What your crew gets</h2>
+    <p class="p">24/7 bilingual telemedicine, licensed therapists and coaches, $0 copay, dashboard in 60+ languages. Aimed at the hours your crew loses to care, not the dollars.</p>
+    <div class="row"><div class="box" style="flex:1;height:60px">PHOTO — GLAZING / CONCRETE<br>UNPEOPLED</div></div>
+  </div>
+
+  <div class="sec">
+    <h2 class="h2">Send the file to your CPA</h2>
+    <p class="p">Plan document, authority, substantiation workflow, our published limits. Ungated.</p>
+    <div class="row"><span class="btn">Model my census</span><span class="btno">Download the compliance package</span></div>
+  </div>
+
+  <div class="sec" style="border-bottom:none;background:#0A1226;padding-top:22px">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div class="wm" style="color:#F5F2EC">bridge<i style="color:rgba(240,238,233,.55)">benefits</i></div>
+      <div class="row" style="gap:26px">
+        <div class="stk" style="gap:6px"><p class="mono" style="color:rgba(168,220,205,.6)">plan</p><p class="sm" style="color:rgba(240,238,233,.7)">How it works</p><p class="sm" style="color:rgba(240,238,233,.7)">Model my census</p></div>
+        <div class="stk" style="gap:6px"><p class="mono" style="color:rgba(168,220,205,.6)">evidence</p><p class="sm" style="color:rgba(240,238,233,.7)">Compliance package</p><p class="sm" style="color:rgba(240,238,233,.7)">What we will not claim</p></div>
+      </div>
+    </div>
+    <p class="sm" style="margin-top:18px;color:rgba(240,238,233,.45)">Bridge is a licensed broker, compensated by commission and disclosed before enrolment. Fixed Indemnity Benefit Plan administered by US Health Center. Nothing here is tax advice. IRC §125 · IRC §213(d) · CCA 202323006</p>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: “take <a class="dv-oid" href="#2a">2a</a> hi-fi with the design system components” · “use <a class="dv-oid" href="#2b">2b</a>’s authority table inside <a class="dv-oid" href="#2a">2a</a>” · “write the full estimator flow from <a class="dv-oid" href="#2c">2c</a>”</p>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Homepage — four orders of argument, real copy in place</span></div>
+<div class="dv-opts">
+
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Proof-first. The hero names the ruling that kills the deal before it names a dollar. Highest credibility, slowest to the benefit.</div>
+<div class="dv-card" style="width:470px">
+  <div class="navwf"><div class="wm">bridge<i>benefits</i></div><div class="navlk"><span>How it works</span><span>Evidence</span><span>Why us</span><span style="color:#0A1226;font-weight:500">Compliance package</span></div></div>
+
+  <div class="sec arc"><div class="arcs"></div>
+    <p class="eb">IRC §125 · fixed indemnity benefit plan · administered by US Health Center</p>
+    <h1 class="h1">The tax position, the ruling it rests on, and the limits — before the savings number.</h1>
+    <p class="p">You have been pitched this category before, probably by someone who led with the number. We lead with the file. Read the position, hand it to your CPA, then decide whether the savings are worth a phone call.</p>
+    <div class="row" style="margin-top:14px"><span class="btn">Download the compliance package</span><span class="btno" style="color:#F0EEE9;border-color:rgba(240,238,233,.34)">Read what we will not claim</span></div>
+    <p class="sm" style="margin-top:12px;color:rgba(240,238,233,.55)">Ungated. No email, no form, no call required.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">the objection, first</p>
+    <h2 class="h2">“If it sounds like free money, the IRS will come looking.”</h2>
+    <p class="p">They already did. In CCA 202323006 the IRS held that indemnity payments made <em>without</em> an actual, unreimbursed medical expense are taxable wages. We agree with that reading. It is the reason substantiation — not the payment — is the product.</p>
+    <div class="crd" style="border-left:none">
+      <p class="mono" style="margin:0 0 6px">CCA 202323006 · IRC §125 · IRC §213(d)</p>
+      <p class="p" style="margin:0">Not a tax credit. Not a loophole. Not a way to reduce taxable wages without a real benefit being delivered.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">mechanism</p>
+    <h2 class="h2">How the funding actually works</h2>
+    <div class="stk">
+      <div class="crd row" style="gap:12px;align-items:flex-start"><span class="mono">01</span><div><p class="p" style="margin:0 0 3px;color:#0A1226">Employee completes the dynamic health risk assessment.</p><p class="sm">A clinical intake, not a step count.</p></div></div>
+      <div class="crd row" style="gap:12px;align-items:flex-start"><span class="mono">02</span><div><p class="p" style="margin:0 0 3px;color:#0A1226">Care is delivered and documented under §213(d).</p><p class="sm">24/7 physicians, nurses, licensed therapists, coaches.</p></div></div>
+      <div class="crd row" style="gap:12px;align-items:flex-start"><span class="mono">03</span><div><p class="p" style="margin:0 0 3px;color:#0A1226">The substantiated expense is reconciled in payroll.</p><p class="sm">Pre-tax under the §125 plan document.</p></div></div>
+      <div class="crd row" style="gap:12px;align-items:flex-start"><span class="mono">04</span><div><p class="p" style="margin:0 0 3px;color:#0A1226">FICA liability falls on both sides of the payroll line.</p><p class="sm">Your saving is the employer share you no longer owe.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">substantiated figures</p>
+    <div class="row">
+      <div style="flex:1"><p class="fig">$681</p><p class="sm" style="margin-top:5px">Average net employer FICA saving, per enrolled employee, per year.</p><p class="sm" style="margin-top:6px;color:#8A867E">Method · sample · source line</p></div>
+      <div style="flex:1"><p class="fig">4%</p><p class="sm" style="margin-top:5px">Average increase in employee take-home pay.</p><p class="sm" style="margin-top:6px;color:#8A867E">Method · sample · source line</p></div>
+      <div style="flex:1"><p class="fig">$0</p><p class="sm" style="margin-top:5px">Copay at the point of care, and zero net cost to the company.</p><p class="sm" style="margin-top:6px;color:#8A867E">Method · sample · source line</p></div>
+    </div>
+    <p class="sm" style="margin-top:12px">We do not publish a monthly dollar figure for the 4%. It varies per employee, so the percentage is the claim.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">limits</p>
+    <h2 class="h2">What we will not claim</h2>
+    <p class="p">Four sentences, each one a claim a competitor makes and we don’t: no reduction of taxable wages without care delivered · no guaranteed per-employee dollar amount · no participation-only credit · no plan without a signed §125 document on file.</p>
+    <div class="dash"><p class="mono" style="color:#C4744A;margin:0 0 5px">awaiting US Health Center approval — do not ship</p><p class="p" style="margin:0">Audit representation coverage for employer and employee. Figures pending sign-off.</p></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">the workforce</p>
+    <h2 class="h2">What your people get on a Tuesday at 6am</h2>
+    <p class="p">A licensed physician on the phone before the shift starts. A therapist without a six-week wait. Bilingual care, a dashboard in 60+ languages, $0 at the point of use. The people on your floor lose hours to care, not dollars — this is aimed at the hours.</p>
+    <div class="row"><div class="box" style="flex:1;height:64px">PHOTO — MACHINE FLOOR<br>COOL, UNPEOPLED</div><div class="box" style="flex:1;height:64px">CARE ACCESS LIST</div></div>
+  </div>
+
+  <div class="sec" style="border-bottom:none">
+    <h2 class="h2">Send the file to your CPA before you talk to us.</h2>
+    <p class="p">Plan document, the rulings it rests on, the substantiation workflow, and our limits — in one PDF. Nothing needs your signature.</p>
+    <div class="row"><span class="btn">Download the compliance package</span><span class="btno">Model my census</span></div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Product-first. Care in the hero, funding as the second beat, proof one scroll down. Warmest read; asks the CPA to wait.</div>
+<div class="dv-card" style="width:470px">
+  <div class="navwf"><div class="wm">bridge<i>benefits</i></div><div class="navlk"><span>How it works</span><span>Evidence</span><span>Why us</span><span style="color:#0A1226;font-weight:500">Compliance package</span></div></div>
+
+  <div class="sec arc" style="padding-bottom:26px"><div class="arcs"></div>
+    <p class="eb">section 125 fixed indemnity benefit plan</p>
+    <h1 class="h1">Premium preventive care your floor can actually reach — funded by a tax you already pay.</h1>
+    <p class="p">Your people don’t skip the doctor because it costs too much. They skip because the appointment is Tuesday at 10 and the line runs until 3. Bridge puts a physician, a nurse and a licensed therapist on the other end of a phone, 24/7, at no net cost to the company.</p>
+    <div class="row" style="margin-top:14px"><span class="btn">See how it’s funded</span><span class="btno" style="color:#F0EEE9;border-color:rgba(240,238,233,.34)">Download the compliance package</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="row">
+      <div style="flex:1"><p class="fig">$681</p><p class="sm" style="margin-top:5px">Net employer FICA saving per enrolled employee, per year.</p><p class="sm" style="margin-top:6px;color:#8A867E">footnote</p></div>
+      <div style="flex:1"><p class="fig">4%</p><p class="sm" style="margin-top:5px">Average employee take-home increase.</p><p class="sm" style="margin-top:6px;color:#8A867E">footnote</p></div>
+      <div style="flex:1"><p class="fig">$0</p><p class="sm" style="margin-top:5px">Copay, and zero net cost to you.</p><p class="sm" style="margin-top:6px;color:#8A867E">footnote</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">the trade</p>
+    <h2 class="h2">You are not buying an expense. You are reallocating a liability you already carry.</h2>
+    <p class="p">The FICA you owe on payroll funds the care. That is the whole mechanism, and it only works when real care is delivered and documented — which is the part the last vendor who called you left out.</p>
+    <div class="row"><div class="crd" style="flex:1"><p class="mono">before</p><div class="stk" style="margin-top:8px"><div class="bar" style="width:100%"></div><div class="bar" style="width:64%"></div></div></div><div class="crd" style="flex:1"><p class="mono">after</p><div class="stk" style="margin-top:8px"><div class="bar" style="width:82%"></div><div class="bar" style="width:64%;background:#C4744A"></div></div></div></div>
+    <p class="sm" style="margin-top:8px">Diagram: employer FICA line vs. funded care line. Labelled, not decorative.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">for your cpa</p>
+    <h2 class="h2">The position, in full, including the ruling against us</h2>
+    <p class="p">CCA 202323006: indemnity payments without an actual unreimbursed medical expense are taxable wages. We agree. Substantiation under §213(d) is what puts this plan on the right side of that line — and the workflow that produces it is documented in the package.</p>
+    <div class="stk"><div class="crd"><p class="p" style="margin:0">Plan document &amp; §125 adoption pack</p></div><div class="crd"><p class="p" style="margin:0">Substantiation workflow, step by step</p></div><div class="crd"><p class="p" style="margin:0">“What we will not claim” — our published limits</p></div></div>
+    <div class="row" style="margin-top:10px"><span class="btno">Download all four documents</span></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">who it fits</p>
+    <h2 class="h2">Built for 20+ employee shops paying real salaries</h2>
+    <p class="p">Manufacturing, engineering, contracting. W-2 workforce, $50k+ average salary, a payroll department of one, and an owner who has been burned by a benefits pitch already.</p>
+    <div class="row"><div class="box" style="flex:1;height:44px">FIT CRITERIA · 3 UP</div></div>
+  </div>
+
+  <div class="sec" style="border-bottom:none">
+    <h2 class="h2">Model your census in four fields.</h2>
+    <p class="p">Headcount, average salary, state, plan year. You get the FICA position and the assumptions behind it. Nothing needs your signature.</p>
+    <div class="row"><span class="btn">Model my census</span><span class="btno">Download the compliance package</span></div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Estimator-led. The hero is the tool; every claim below it is an assumption you can inspect. Strongest for owners, riskiest for “too good to be true”.</div>
+<div class="dv-card" style="width:470px">
+  <div class="navwf"><div class="wm">bridge<i>benefits</i></div><div class="navlk"><span>How it works</span><span>Evidence</span><span>Why us</span><span style="color:#0A1226;font-weight:500">Compliance package</span></div></div>
+
+  <div class="sec">
+    <p class="eb">section 125 fixed indemnity benefit plan · admin. by US Health Center</p>
+    <h1 class="h1">Four fields. Then the position, the method and the limits behind every number you see.</h1>
+    <p class="p">No email required to run it. The estimate arrives with its assumptions attached, because a figure without a method is what got this category in trouble.</p>
+    <div class="crd" style="margin-top:12px">
+      <div class="row" style="margin-bottom:10px"><div style="flex:1"><p class="mono" style="margin:0 0 5px">employees on payroll</p><div class="box" style="height:32px">20</div></div><div style="flex:1"><p class="mono" style="margin:0 0 5px">average salary</p><div class="box" style="height:32px">$58,000</div></div></div>
+      <div class="row" style="margin-bottom:12px"><div style="flex:1"><p class="mono" style="margin:0 0 5px">state</p><div class="box" style="height:32px">OHIO</div></div><div style="flex:1"><p class="mono" style="margin:0 0 5px">plan year</p><div class="box" style="height:32px">2027</div></div></div>
+      <span class="btn">Model my census</span>
+    </div>
+    <div class="crd" style="margin-top:10px;background:#0A1226">
+      <p class="mono" style="color:rgba(168,220,205,.7);margin:0 0 8px">modelled employer position · illustrative</p>
+      <div class="row"><div style="flex:1"><p class="fig" style="color:#F5F2EC">$13,620</p><p class="sm" style="margin-top:5px;color:rgba(240,238,233,.62)">Annual net FICA saving at $681 per enrolled employee.</p></div><div style="flex:1"><p class="fig" style="color:#F5F2EC">4%</p><p class="sm" style="margin-top:5px;color:rgba(240,238,233,.62)">Average take-home increase per employee.</p></div></div>
+      <p class="sm" style="margin-top:10px;color:rgba(240,238,233,.5)">Assumes full enrolment and delivered, substantiated care. Your figure changes when either does.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">every assumption, named</p>
+    <h2 class="h2">What the model assumes, and where it breaks</h2>
+    <div class="stk">
+      <div class="crd"><p class="p" style="margin:0">Enrolment rate — the number scales linearly and nothing is saved on a non-participant.</p></div>
+      <div class="crd"><p class="p" style="margin:0">Delivered care — no substantiated §213(d) expense, no FICA position. Per CCA 202323006.</p></div>
+      <div class="crd"><p class="p" style="margin:0">Wage base — savings stop at the Social Security wage cap.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">mechanism</p>
+    <h2 class="h2">How it works</h2>
+    <div class="row"><div class="box" style="flex:1;height:56px">01 HRA</div><div class="box" style="flex:1;height:56px">02 CARE</div><div class="box" style="flex:1;height:56px">03 SUBSTANTIATE</div><div class="box" style="flex:1;height:56px">04 PAYROLL</div></div>
+    <p class="sm" style="margin-top:8px">One line of copy under each step. Horizontal on desktop, stacked on mobile.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">limits</p>
+    <h2 class="h2">What we will not claim</h2>
+    <p class="p">Published as its own document, linked from every page that shows a number — including this one.</p>
+    <div class="dash"><p class="mono" style="color:#C4744A;margin:0 0 5px">unapproved claim — audit defence figures pending</p><div class="bar" style="width:70%"></div></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">the workforce</p>
+    <h2 class="h2">24/7 care, $0 copay, 60+ languages</h2>
+    <p class="p">Physicians, nurses, licensed therapists and wellness coaches, reachable from a truck or a shop floor at 6am. Time poverty is the problem we are solving.</p>
+  </div>
+
+  <div class="sec" style="border-bottom:none">
+    <h2 class="h2">Hand the whole file to your CPA.</h2>
+    <p class="p">The model, the plan document, the rulings, the limits. Ungated.</p>
+    <div class="row"><span class="btn">Download the compliance package</span></div>
+  </div>
+</div>
+</div>
+
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Document treatment. The page is laid out as a filed memo with a numbered contents block — the format itself is the argument. Coldest; the CPA’s favourite.</div>
+<div class="dv-card" style="width:470px">
+  <div class="navwf"><div class="wm">bridge<i>benefits</i></div><div class="navlk"><span>How it works</span><span>Evidence</span><span>Why us</span><span style="color:#0A1226;font-weight:500">Compliance package</span></div></div>
+
+  <div class="sec" style="background:#fff">
+    <p class="eb">memorandum · rev. 07.2026 · prepared for review by your cpa</p>
+    <h1 class="h1" style="font-size:20px">A Section 125 Fixed Indemnity Benefit Plan that funds premium preventive and mental-health care out of payroll-tax efficiency.</h1>
+    <p class="p">Administered by US Health Center. Brokered by Bridge. This page states the position, the authority, the method and the limits, in that order. Every figure carries its source.</p>
+    <div class="crd" style="margin-top:12px;background:#FAF6F0">
+      <p class="mono" style="margin:0 0 8px">contents</p>
+      <div class="stk" style="gap:6px">
+        <p class="p" style="margin:0"><span class="mono">1 ·</span> The position and the authority it rests on</p>
+        <p class="p" style="margin:0"><span class="mono">2 ·</span> Method: how a saving is produced</p>
+        <p class="p" style="margin:0"><span class="mono">3 ·</span> Substantiated figures, with sources</p>
+        <p class="p" style="margin:0"><span class="mono">4 ·</span> Limits — what we will not claim</p>
+        <p class="p" style="margin:0"><span class="mono">5 ·</span> Benefit delivered to employees</p>
+        <p class="p" style="margin:0"><span class="mono">6 ·</span> Documents for your file</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px"><span class="btn">Download the compliance package</span><span class="btno">Send this page to my CPA</span></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">1 · position</p>
+    <h2 class="h2">The plan is a benefit that is delivered, not a wage reduction that is claimed.</h2>
+    <p class="p">Authority: IRC §125 · IRC §213(d) · Rev. Rul. 2002-3. Contrary authority, stated in full: CCA 202323006 holds that indemnity payments made without an actual, unreimbursed medical expense are taxable wages. Our plan is designed against that holding, not around it.</p>
+    <div class="crd"><p class="mono" style="margin:0 0 6px">how we sit on the right side of it</p><div class="stk" style="gap:6px"><div class="bar" style="width:96%"></div><div class="bar" style="width:88%"></div><div class="bar" style="width:52%"></div></div></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">2 · method</p>
+    <h2 class="h2">How it works</h2>
+    <div class="stk">
+      <div class="row" style="gap:12px"><span class="mono">2.1</span><p class="p" style="margin:0">Dynamic health risk assessment completed by the employee.</p></div>
+      <div class="row" style="gap:12px"><span class="mono">2.2</span><p class="p" style="margin:0">Care delivered by licensed clinicians; the encounter is documented.</p></div>
+      <div class="row" style="gap:12px"><span class="mono">2.3</span><p class="p" style="margin:0">Expense substantiated under §213(d) and reconciled in payroll.</p></div>
+      <div class="row" style="gap:12px"><span class="mono">2.4</span><p class="p" style="margin:0">FICA liability reduced for employer and employee. Audit file retained.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">3 · figures</p>
+    <div class="crd" style="padding:0;overflow:hidden">
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.14)"><span class="mono" style="flex:1">figure</span><span class="mono" style="flex:2">what it measures</span><span class="mono" style="flex:1">source</span></div>
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.08)"><span class="mono" style="flex:1;color:#0A1226">$681</span><span class="sm" style="flex:2">Net employer FICA saving / enrolled employee / yr</span><span class="sm" style="flex:1">method + sample</span></div>
+      <div class="row" style="gap:0;padding:9px 12px;border-bottom:1px solid rgba(10,18,38,.08)"><span class="mono" style="flex:1;color:#0A1226">4%</span><span class="sm" style="flex:2">Average employee take-home increase</span><span class="sm" style="flex:1">method + sample</span></div>
+      <div class="row" style="gap:0;padding:9px 12px"><span class="mono" style="flex:1;color:#0A1226">$0</span><span class="sm" style="flex:2">Copay at point of care; net cost to employer</span><span class="sm" style="flex:1">plan document</span></div>
+    </div>
+    <p class="sm" style="margin-top:10px">A monthly dollar equivalent of the 4% is deliberately absent. It varies per employee and we will not publish it.</p>
+  </div>
+
+  <div class="sec">
+    <p class="eb">4 · limits</p>
+    <h2 class="h2">What we will not claim</h2>
+    <p class="p">Published in full as a standing document. Four items, each naming a claim common in this category that we decline to make.</p>
+    <div class="dash"><p class="mono" style="color:#C4744A;margin:0 0 5px">pending US Health Center approval</p><p class="p" style="margin:0">Audit representation coverage — figures withheld until sign-off.</p></div>
+  </div>
+
+  <div class="sec">
+    <p class="eb">5 · benefit delivered</p>
+    <h2 class="h2">24/7 physicians, nurses, licensed therapists and coaches. $0 copay. Bilingual.</h2>
+    <p class="p">For a workforce that cannot leave a shift to sit in a waiting room. Dashboard in 60+ languages.</p>
+  </div>
+
+  <div class="sec" style="border-bottom:none">
+    <p class="eb">6 · documents</p>
+    <h2 class="h2">Take the file. No email, no call, no signature.</h2>
+    <div class="stk"><div class="crd row" style="justify-content:space-between"><p class="p" style="margin:0">Compliance package (PDF)</p><span class="mono">download</span></div><div class="crd row" style="justify-content:space-between"><p class="p" style="margin:0">What we will not claim</p><span class="mono">download</span></div><div class="crd row" style="justify-content:space-between"><p class="p" style="margin:0">§125 plan document, specimen</p><span class="mono">download</span></div></div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: “build <a class="dv-oid" href="#1a">1a</a> hi-fi with the design system components” · “merge <a class="dv-oid" href="#1c">1c</a>’s estimator into <a class="dv-oid" href="#1d">1d</a>” · “write the full body copy for <a class="dv-oid" href="#1b">1b</a> section by section”</p>
+</section>
+
+</x-dc>
+</body>
+</html>
