@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bridge — token preview</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{margin:0;background:var(--surface-page);color:var(--text-body);
+       font-family:var(--font-sans);padding:var(--space-11) var(--space-9)}
+  .wrap{max-width:var(--container-max);margin:0 auto}
+  .eyebrow{font-family:var(--font-mono);font-size:var(--size-eyebrow);
+           letter-spacing:var(--ls-eyebrow);text-transform:uppercase;
+           color:var(--text-muted);margin:0 0 var(--space-3)}
+  h1{font-family:var(--font-serif);font-weight:var(--fw-medium);
+     font-size:var(--size-display-3);line-height:var(--lh-display-3);
+     letter-spacing:var(--ls-display-3);color:var(--text-primary);margin:0 0 var(--space-5)}
+  h2{font-family:var(--font-sans);font-weight:var(--fw-medium);font-size:var(--size-h3);
+     line-height:var(--lh-h3);color:var(--text-primary);
+     margin:var(--space-12) 0 var(--space-6)}
+  p{max-width:var(--measure);font-size:var(--size-body);line-height:var(--lh-body);margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+        gap:var(--space-7)}
+  .field{position:relative;overflow:hidden;height:180px;border-radius:var(--radius-lg);
+         box-shadow:var(--shadow-hairline);display:flex;align-items:flex-end;
+         padding:var(--space-6)}
+  .field::after{content:'';position:absolute;inset:0;background-image:var(--grain-src);
+                background-size:var(--grain-scale-card);mix-blend-mode:screen;
+                opacity:var(--grain-op);pointer-events:none}
+  .field.light::after{mix-blend-mode:multiply;opacity:var(--grain-op-light)}
+  .field .tag{position:relative;font-family:var(--font-mono);font-size:var(--size-eyebrow);
+              letter-spacing:var(--ls-eyebrow);text-transform:uppercase;
+              color:var(--text-inverse)}
+  .field.light .tag{color:var(--text-primary)}
+  .marks{display:flex;flex-wrap:wrap;gap:var(--space-11);align-items:flex-end;
+         padding:var(--space-9);background:var(--surface-card);
+         border-radius:var(--radius-lg);box-shadow:var(--shadow-hairline)}
+  .mark{display:block;background-color:var(--ink-900);
+        -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+        -webkit-mask-size:contain;mask-size:contain}
+  .cap{font-family:var(--font-mono);font-size:var(--size-eyebrow);
+       letter-spacing:var(--ls-eyebrow);text-transform:uppercase;
+       color:var(--text-muted);margin-top:var(--space-4)}
+  .swatches{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+  .sw{width:64px;height:64px;border-radius:var(--radius-sm);
+      box-shadow:var(--shadow-hairline)}
+  .note{background:var(--surface-ember-soft);border-radius:var(--radius-md);
+        padding:var(--space-6);margin-top:var(--space-9);
+        font-size:var(--size-body-sm);line-height:var(--lh-body-sm)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Bridge Benefits · tokens/preview.html</p>
+  <h1>Token preview</h1>
+  <p>Plain HTML with one stylesheet link. No build step, no framework, no Claude Design
+     runtime. If this page renders correctly, <code>tokens/</code> is sound and any
+     rendering problem elsewhere is in the consuming document, not the system.</p>
+
+  <h2>Core fields</h2>
+  <div class="grid" id="core"></div>
+
+  <h2>Secondary fields</h2>
+  <div class="grid" id="secondary"></div>
+
+  <h2>Deepened register &amp; cover</h2>
+  <div class="grid" id="extra"></div>
+
+  <h2>Marks</h2>
+  <div class="marks" id="marks"></div>
+
+  <h2>Flat palette</h2>
+  <div class="swatches" id="swatches"></div>
+
+  <div class="note">
+    <strong>If the marks are blank but the fields render:</strong> you opened this from
+    <code>file://</code> and the browser blocked the SVG mask as cross-origin. Serve the
+    folder instead — from the repo root run <code>python3 -m http.server 8000</code> and
+    open <code>http://localhost:8000/tokens/preview.html</code>. Gradients work either way;
+    masks do not.
+  </div>
+
+</div>
+
+<script>
+const core = ['dawn','meridian','ember-dusk','deep','first-light'];
+const secondary = ['verdigris','harbour','iris','brass','clay-rose','slate-mist'];
+const extra = ['verdigris-deep','cover'];
+const lightFields = new Set(['first-light']);
+
+function fields(id, list){
+  document.getElementById(id).innerHTML = list.map(n => `
+    <div class="field${lightFields.has(n)?' light':''}"
+         style="background:var(--field-${n})">
+      <span class="tag">${n}</span>
+    </div>`).join('');
+}
+fields('core', core); fields('secondary', secondary); fields('extra', extra);
+
+const marks = [
+  ['--mark-lockup','--mark-lockup-ratio', 44, 'horizontal'],
+  ['--mark-lockup-stacked','--mark-lockup-stacked-ratio', 84, 'stacked'],
+  ['--mark-wordmark','--mark-wordmark-ratio', 34, 'wordmark'],
+  ['--mark-coin','--mark-coin-ratio', 64, 'coin'],
+  ['--marker-substantiation',null, 56, 'substantiation'],
+  ['--marker-census',null, 56, 'census'],
+  ['--marker-bridge',null, 56, 'bridge']
+];
+const cs = getComputedStyle(document.documentElement);
+document.getElementById('marks').innerHTML = marks.map(([v,r,h,label]) => {
+  const ratio = r ? parseFloat(cs.getPropertyValue(r)) || 1 : 1;
+  return `<div>
+    <span class="mark" style="height:${h}px;width:${Math.round(h*ratio)}px;
+      -webkit-mask-image:var(${v});mask-image:var(${v})"></span>
+    <div class="cap">${label}</div>
+  </div>`;
+}).join('');
+
+const ramps = {
+  royal:[900,800,700,600,500,400,300,200,100,50],
+  ink:[950,900,800,700,600,500,400,300,200,100,50],
+  paper:['000',50,100,200,300,400],
+  graphite:[900,700,500,400,300,200,100],
+  ember:[700,600,500,400,300,200,100]
+};
+document.getElementById('swatches').innerHTML = Object.entries(ramps).map(([name,steps]) =>
+  `<div style="display:flex;gap:var(--space-2);margin-right:var(--space-7)">` +
+  steps.map(s => `<div class="sw" style="background:var(--${name}-${s})"
+                       title="--${name}-${s}"></div>`).join('') +
+  `</div>`).join('');
+</script>
+</body>
+</html>

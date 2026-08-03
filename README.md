@@ -21,9 +21,15 @@ When the two disagree, that is a bug — open an issue, don't pick one.
 | `guidelines/` | Specimen cards — one HTML card per rule. Visual reference. | Derived |
 | `ui-kits/` | Two reference builds: `website/`, `portal/`. | Derived |
 | `templates/` | Marketing page and portal screen starting points. | Derived |
-| `brand-manual/` | The brand standards manual. Open `index.html`. | Derived |
-| `wireframes/` | Website wireframes. **In progress — not a design.** | Derived |
+| `brand-manual/` | The brand standards manual. `source/` is Claude Design working files; `index.html` is the standalone export you actually open. See its README. | Derived |
+| `wireframes/` | Website wireframes. **In progress — not a design.** Same source/export split as the manual. | Derived |
 | `DRIFT.md` | Known inconsistencies and the fix list. Read before you touch anything. | Living |
+
+## Checking it works
+
+Open `tokens/preview.html` — every field, mark and colour ramp, plain HTML, one stylesheet
+link, no build step. Serve the folder rather than using `file://` or SVG masks will be
+blocked: `python3 -m http.server 8000` from the repo root.
 
 ## Using the tokens
 
