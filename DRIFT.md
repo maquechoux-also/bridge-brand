@@ -141,15 +141,67 @@ Ordered. Items 1–2 are done; the rest need decisions.
 
 - [x] Adopt the newer design system as canonical `tokens/`
 - [x] Repoint the manual and wireframes at `tokens/` — fixes grain in 27 places
-- [ ] **Decide:** replace the manual's 55 inline gradients with `var(--field-*)`, accepting
-      the visual change — *or* promote the manual's variants into named tokens if they are
-      the better ones. Do not leave both.
+- [x] Swap the two exact-match mark gradients in the manual to `var(--bug-fill-ember)` (x3)
+      and `var(--bug-fill-field)` (x1)
+- [ ] **Promote revision 2.** See item 6 — three generations of gradient field exist and the
+      manual carries the oldest. Promote the rev-2 set from `gradient-fields.html`.
+- [ ] Resolve the grain values conflict (item 6)
 - [ ] Purge retired `--bloom-cool` `#7896DC` (7 occurrences, all as `rgba(120,150,220,…)`),
       most urgently the 5 in `gradient-fields.html`
 - [ ] Set the manual's page background to a paper token, not `#E4DACE`
 - [ ] Decide the wireframe greyscale question (item 4)
 - [ ] Replace `#fff` in `Button.jsx` and `Switch.jsx`
-- [ ] **Fonts.** Cormorant Garamond and Geist are Google Fonts substitutes. Lucide 0.544
-      stands in for a commissioned icon set. Neither is a decision that has been made — they
-      are placeholders that shipped. Resolve before the site is built on them.
+- [x] **Fonts — resolved, keep as is.** Cormorant Garamond and Geist (Google Fonts) and
+      Lucide 0.544 are now the system's real choices, not placeholders. The "substitution
+      flagged" notes in `tokens/fonts.css` and `DESIGN.md` should be rewritten as decisions
+      so nobody re-opens this.
 - [ ] Tag `tokens/` `v1.0` and stamp the manual footer to match
+
+
+---
+
+## 6. There are three generations of gradient field, not two
+
+Discovered while promoting the manual's variants. The manual's fields are the **oldest**
+version in the project, not a competing-but-equal one.
+
+**Generation A — the manual's inline fields.** Written as `var(--f1, <fallback>)` through
+`var(--f5, <fallback>)`. **`--f1` through `--f5` are not defined anywhere in the project**,
+so the fallback renders every time — the indirection is decorative. Blooms fall off through
+**two** stops.
+
+**Generation B — `tokens/fields.css`.** Blooms fall off through **four** alpha stops. This is
+what the repo currently ships as canonical.
+
+**Generation C — `brand-manual/gradient-fields.html`, titled "revision 2".** Four stops with
+**hue-shifted** falloff — the bloom cools or warms as it dissolves rather than only losing
+alpha (`rgba(240,214,170)` → `(238,209,163)` → `(234,203,156)` → `(232,200,154)`). Adds a
+second cooler bloom on a different axis to every field. Bloom shape is **parametric** via
+`--br-w` / `--br-h`, driven by `bloomRoundness` and `bloomSpread` props. The base ramps are
+different in every one of the five core fields — dawn runs `#0D1832 → #35569F` against
+generation B's `#101E38 → #3E67A0`, and first-light is a completely different warm ramp
+(`#FFFBF6 → #F5DFD5` vs `#FCF3E4 → #EFD7C0`). It also adds a **deepened register** for
+secondary fields that must carry type, which is the behaviour `DESIGN.md` describes in prose
+but no token implements.
+
+**The v002 document shows generation A as "rev. 1" in its own side-by-side comparison.**
+Promoting the manual's variants as-written would therefore roll the system backwards past
+two revisions.
+
+### Grain values conflict
+
+| | `tokens/fields.css` (gen B) | `gradient-fields.html` (gen C) |
+| --- | --- | --- |
+| scale | `290px` | `200px` at hero, `140px` on a card |
+| opacity (dark) | `.18` | `.34` |
+| opacity (light) | `.086` | `.163` |
+
+The v002 doc states the range is never below `.18` or above `.42` on a dark ground — which
+makes generation B's `.18` the floor of the range, not the intended value. Generation C's
+`.34` sits mid-range. The card-vs-hero scale distinction has no token at all in either.
+
+### Retired `--bloom-cool` `#7896DC`
+
+All seven occurrences sit inside generation A fields. Promoting generation C removes them
+without a separate purge — the rev-2 fields use `rgba(126,156,226)` and `rgba(72,112,190)`
+in that role instead. If generation B is kept instead, the purge still has to happen by hand.
