@@ -5,6 +5,6 @@ One-sentence: Bridge's action control — use `primary` for the single committin
 <Button variant="secondary" icon="download">Download the ruling summary</Button>
 ```
 
-- `clay` appears at most once per page — it is the warm accent, not a second primary.
+- `ember` appears at most once per page — it is the warm accent, not a second primary.
 - `inverse` only on Navy sections.
 - Labels are sentence case and describe the outcome, never "Learn more".
